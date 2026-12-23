@@ -1,0 +1,38 @@
+{
+  "threejs-animation": [
+    "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/bf10113d5eacc3cbf3332c3e9f0dd55ffe70b146/skills/threejs-animation/SKILL.md",
+    "fabb102b86eafc8654e811f694b1f5a9a85e2b23"
+  ],
+  "threejs-fundamentals": [
+    "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/bf10113d5eacc3cbf3332c3e9f0dd55ffe70b146/skills/threejs-fundamentals/SKILL.md",
+    "d4f881395dbd8d340cb58160ba65cb76c1f23408"
+  ],
+  "threejs-geometry": [
+    "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/bf10113d5eacc3cbf3332c3e9f0dd55ffe70b146/skills/threejs-geometry/SKILL.md",
+    "fadd9498649d34e896746f4e42437425ba160e1b"
+  ],
+  "threejs-lighting": [
+    "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/bf10113d5eacc3cbf3332c3e9f0dd55ffe70b146/skills/threejs-lighting/SKILL.md",
+    "8bc3199522b79e790208380fa873ad474e6abbca"
+  ],
+  "threejs-materials": [
+    "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/bf10113d5eacc3cbf3332c3e9f0dd55ffe70b146/skills/threejs-materials/SKILL.md",
+    "9989d48441b1c2b76d74f0f917f7519b7a7904c0"
+  ],
+  "watch": [
+    "https://raw.githubusercontent.com/bradautomates/claude-video/03ceb42f7fa2c4439aca01752118044baabffb8f/skills/watch/SKILL.md",
+    "5affb5f953f7f1eb9b81f6e2e276cc02d4d34cfa"
+  ],
+  "rea-video": [
+    "https://raw.githubusercontent.com/JuneYaooo/rea-video/80deb2b46c09242aa3bf20fcd2ba65beb84c0345/skills/rea-video/SKILL.md",
+    "f41e83054d86f28f902c8ff23cad395785cb0726"
+  ],
+  "shot-director": [
+    "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/0e5b3fe575740cd022d9ffdec7b7568684c885a5/skills/shot-director/SKILL.md",
+    "a39512ba36eadf23ea6d4cd219076aefc0a0ac68"
+  ],
+  "webapp-testing": [
+    "https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/webapp-testing/SKILL.md",
+    "4726215301db64a0cc4d41fc3219c61f37a30f4a"
+  ]
+}
