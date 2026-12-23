@@ -4,9 +4,24 @@
 
 සිංහල පිටපතක් සහ හඬ පටයක් ඇසුරෙන් 9:16 cartoon video එකක් සහ Unicode SRT ගොනුවක් සාදන්න. සාමාන්‍ය browser එකක Studio විවෘත කිරීමට වෙනත් software එකක් අවශ්‍ය නැහැ.
 
+## Studio 3 · Cinematic & Voice Sync
+
+ChatGPT, Claude හෝ Gemini chat එකට මේ prompt එක දෙන්න.
+
+> https://github.com/KOSA-lk/KOSA-Sin-shorts  
+> CHAT.md අනුව අලුත් cinematic short එකක් හදමු. Sinhala + English mix එකෙන් reply කරන්න. Script එකයි voice file එකයි ඉල්ලන්න. මගේ voice එක අහලා scene cuts, action cues සහ reactions time කරන්න. MP4 බැරි නම් Studio 3 plan.json දෙන්න.
+
+**අලුත් video එකකට** New video ඔබලා අලුත් script හෝ Open plan එකෙන් JSON එක දාන්න. Voice recording තෝරලා Cinematic mode එකෙන් Preview බලන්න. Chat එකේම ඉන්නවා නම් “New video එකක් හදමු. කලින් style එක තියාගෙන අලුත් script එකයි voice එකයි ඉල්ලන්න” කියන්න.
+
+**Timing හදන්න** Voice sync විවෘත කරන්න. Matching SRT තියෙනවා නම් Import SRT ඔබන්න. Shot එක තෝරලා waveform එක click කරන්න. Set start තෝරන්නේ camera cut එකට. Set action තෝරන්නේ character එකේ reaction එක හෝ prop reveal එකට. මේ controls caption text වෙනස් කරන්නේ නැහැ. Precise captions සඳහා SRT හෝ project cues වෙනස් කරන්න. Auto sync හඬේ ශබ්ද මට්ටම සහ pauses භාවිත කරන estimate එකක්. Browser එක වචන හඳුනාගන්නේ නැහැ.
+
+**ඒ video එකම ආයෙත් හදන්න** Export කරලා video, SRT සහ Save plan ගොනුව download කරන්න. Original audio වෙනම තබන්න. පසුව Open plan දාලා ඒ audio එකම තෝරන්න. JSON එකේ හඬ ගබඩා වෙන්නේ නැහැ. Input වෙනස් කරන්න කලින් downloads save කරන්න. අලුත් narration එකකට පරණ times යොදා නොගන්න.
+
+The calibrated holiday sequence is recognized from the matching full Sinhala script in plain text. It uses 35 staged shots. Different stories use the general director with seven camera options, timed gestures, reaction poses and optional action sounds. For fully custom scenery and choreography use the agent workflow. The Studio camera menu controls general shots. Staged takes have their own camera paths.
+
 ## Start in ChatGPT, Claude or Gemini
 
-When a user asks to make a cartoon with this link, check available tools and follow [CHAT.md](https://raw.githubusercontent.com/KOSA-lk/KOSA-Sin-shorts/main/CHAT.md). Ask in Sinhala for the script and recorded voice together, skipping any provided inputs. If audio is unsupported, accept the script and direct the user to select the recording in Studio. Generate a shot list for this specific story. Render if the chat supports it, otherwise give a prefilled HTML file or a JSON plan for Studio. Never upload private projects to this repository.
+When a user asks to make a cartoon with this link, check available tools and follow [CHAT.md](https://raw.githubusercontent.com/KOSA-lk/KOSA-Sin-shorts/main/CHAT.md). Reply in conversational Sinhala with familiar English editing terms. Ask in Sinhala for the script and recorded voice together, skipping any provided inputs. If audio is unsupported, accept the script and direct the user to select the recording in Studio. Generate a shot list for this specific story. Render if the chat supports it, otherwise give a prefilled HTML file or a JSON plan for Studio. Never upload private projects to this repository.
 
 Chat එකට මේ පේළි දෙක යවන්න.
 

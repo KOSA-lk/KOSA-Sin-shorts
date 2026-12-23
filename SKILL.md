@@ -5,7 +5,7 @@ description: Create an original vertical Sinhala cartoon short from a script and
 
 # KOSA Sin shorts
 
-Handle the production yourself. Communicate in natural Sinhala. Keep the installation separate from every private production.
+Handle the production yourself. Reply in natural Sinhala mixed with everyday English editing terms. Preserve the requested language of the script and captions. For a new video keep style preferences and check for fresh inputs. For a repeat use the saved matching plan and voice. On changed narration remeasure every affected time. Read CHAT.md for Studio 3 timing controls. Direct each action to land on the actual spoken cue, vary camera distance, plan anticipation and hold listener reactions through pauses. For bespoke requests with full tools create new blocking and sets for this story. Do not silently substitute the automatic browser template for a custom production. Keep the installation separate from every private production.
 
 For ordinary ChatGPT, Claude and Gemini conversations, read README.md and CHAT.md first. If no terminal is available, use the browser workflow. Ask for script and narration together, then create the scene JSON. Never require local setup for the standalone studio. When Python and files are available but no browser, use pack.py to return a private, prefilled HTML project. Keep the custom animation workflow below for agent sessions.
 
