@@ -3,15 +3,16 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 0,#26294a,#0c0e1b 65%);color:#fff9ed;font:16px/1.6 system-ui,sans-serif;min-height:100vh}main{max-width:1060px;margin:auto;padding:24px}header,section,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:24px}strong{font-weight:950;font-size:23px;letter-spacing:-1px}strong b{color:#ffcf52}small,footer{color:#bbc0db;font-size:13px}section{align-items:start;gap:40px}article{flex:1;min-width:280px}aside{width:min(344px,100%);margin:auto}canvas{width:100%;display:block;border-radius:22px;box-shadow:0 22px 80px #02010a77}h1{font-size:clamp(25px,3vw,37px);margin:0 0 8px}label{display:block;font-weight:700;margin-top:18px}textarea,input,button,select,a{font:inherit;color:inherit;border:1px solid #434665;border-radius:12px;background:#181b31;padding:10px 14px}textarea,input{width:100%;margin-top:7px;margin-bottom:7px}button,a{cursor:pointer;text-decoration:none;font-weight:700}button:hover,a:hover{border-color:#ffcf52}button:disabled{opacity:.45}button.primary,a.primary{background:#ffcf52;color:#181525;border-color:#ffcf52}textarea{resize:vertical;line-height:1.7}input[type=range]{accent-color:#ffcf52;padding:0}input::file-selector-button{background:#34395d;color:white;border:0;border-radius:7px;padding:8px 14px}#status{min-height:42px;color:#ffdb84;font-size:14px;margin:12px 0}.row{gap:8px}select{max-width:100%}footer{margin:18px 0}summary{cursor:pointer;color:#9de9de}details{margin:12px 0}#links{margin:14px 0}#links:empty{display:none}a[hidden]{display:none}
 </style>
-<main><header><strong><b>✦ KOSA</b> Sin Shorts</strong><small>STUDIO 3　 /　 9:16　 ·　 1080p</small></header>
+<main><header><strong><b>✦ KOSA</b> Sin Shorts</strong><small>STUDIO 4　 /　 9:16　 ·　 1080p</small></header>
 <section><article><h1>ඔබේ කතාවට පණ දෙන්න</h1>
 <small>පිටපත හෝ AI chat එකෙන් ලැබුණු JSON සැලසුම ඇතුළත් කරන්න. හඬ පටය ඔබේ browser එක තුළම භාවිත වෙනවා.</small>
 <label for="story">01　පිටපත / Scene plan</label>
-<textarea id="story" rows="4" placeholder="ඔන්න නත්තල් සීයා ලංකාවට ආවා!"></textarea>
-<div class="row"><button id="sample">Demo</button><select id="font" aria-label="Caption font"><option>Samantha</option><option>SL-Madhura</option><option>Noto Sans Sinhala</option></select><select id="style" aria-label="Camera"><option value="cinema">Cinematic</option><option value="calm">Gentle</option></select><button id="new">＋ New video</button></div>
+<textarea id="story" rows="4" placeholder="පුංචි නරියා කැලේ ඇවිදගෙන ගියා."></textarea>
+<div class="row"><button id="sample">Sea demo</button><select id="font" aria-label="Caption font"><option>Samantha</option><option>SL-Madhura</option><option>Noto Sans Sinhala</option></select><select id="style" aria-label="Camera"><option value="cinema">Cinematic</option><option value="calm">Gentle</option></select><button id="new">＋ New video</button></div>
 <label for="voice">02　Voice recording</label>
 <input type="file" accept="audio/*,.wav,.mp3,.m4a" id="voice">
 <div class="row"><button id="outPlan">↓ Save plan</button><button onclick="document.getElementById('inPlan').click()" id="loadPlan">Open plan</button><input hidden type="file" accept=".json" id="inPlan"><label style="margin:0;font-size:14px"><input id="fx" style="width:auto" type="checkbox" checked> Action sounds</label></div>
+<div class="row"><button id="voiceMap">↓ Voice map</button><small id="report"></small></div>
 <details><summary>Voice sync · Timing වෙනස් කරන්න</summary>
 <small>Shot එක තෝරන්න. Waveform එකෙන් වෙලාව තෝරලා Start හෝ Action ඔබන්න. කහ ඉරෙන් cut එකත් රතු ඉරෙන් action එකත් පෙන්වනවා.</small>
 <select id="shots" aria-label="Shot" style="width:100%"></select>
@@ -19,8 +20,8 @@
 <div class="row"><button id="cut">Set start</button><button id="hit">Set action</button><button id="useSub" onclick="document.getElementById('subFile').click()">Import SRT</button><button id="noSub">Clear SRT</button><input type="file" hidden accept=".srt" id="subFile"></div>
 <small>Save plan එකෙන් timing, captions සහ scenes තියාගන්න. Voice file එක වෙනම තබන්න.</small></details>
 <details><summary>ChatGPT · Claude · Gemini</summary><small>AI chat එකට මේ උපදෙස් සහ ඔබේ පිටපත දෙන්න. ලැබෙන JSON එක ඉහළ කොටුවට paste කරන්න. සාමාන්‍ය පිටපතකදී ස්වයංක්‍රීයව දර්ශන තෝරාගනී.</small><textarea id="prompt" rows="4" readonly>https://github.com/KOSA-lk/KOSA-Sin-shorts
-Use the latest KOSA Studio and CHAT.md. Reply in friendly Sinhala mixed with everyday English technical words. Start by asking for only the missing script and voice file. For a new video use fresh inputs. Preserve my narration. Make a cinematic shot plan in the Studio JSON format. If you can listen, measure the voice cues. Otherwise never invent timestamps. Return a ready-to-use project or valid JSON with a short Sinhala + English guide. Keep my files private.
-If GitHub is unavailable use this schema. Each JSON array entry needs text (exact spoken phrase), actor (kid, man, santa, officer), place (park, town, roof, street, night, room), action (talk, wave, walk, point, shrug, search, ask, stop, self, shock, laugh, pair, gift, wish, dog, deer, drive, fly, sign), mood (happy, wow, sad, mad, dead, laugh, joy), camera (wide, track, push, close, reaction, pull, reveal), and cue (exact short word from text where the action lands). Optional partner (another actor), prop (phone, pc, game, gift, star or one emoji), and silent (true for listening or narration). For measured timing include increasing at in absolute seconds starting at 0 and optional hit in absolute seconds inside each shot. Keep place and wardrobe consistent. Establish the scene, show action, cut to a reaction, leave time for the joke. Use distinct blocking and purposeful camera changes. drive shows a tuk-tuk with Santa, fly shows Santa on a sleigh, sign is a parking ban. Do not use those outside that context. Send plan and https://kosa-lk.github.io/KOSA-Sin-shorts/ when rendering is unavailable.
+Use Studio 4. Read CHAT.md and ART.md. Reply in Sinhala mixed with familiar English editing words. Ask for only my missing script and audio together. Analyze actual narration first. Automatically direct a new custom scene plan. Invent and draw the cast, costumes, sets, props and motion from my story with original vector assets, layers and keyframes. Use real cue times if available, otherwise mark estimates. Do not ask me for a storyboard. Return a rendered video, SRT and reusable plan.json if possible, otherwise give the Studio 4 project. Keep inputs private.
+If you cannot read the repo ask for ART.md. Never substitute a previous story or generic pose list.
 </textarea><button id="copy">Copy prompt</button></details>
 <div id="status" role="status">පළමුව පිටපත සහ හඬ පටය එකතු කරන්න.</div>
 <div class="row"><button id="play">▶ Preview</button><button id="save" class="primary">↓ Video හදන්න</button><button id="stop" disabled>■ නවතන්න</button></div>
@@ -490,7 +491,244 @@ return (time,s,progress,level)=>{
  g.restore()
 }
 }
-const demo=[{text:'නත්තල් සීයා ලංකාවට ආවා!',actor:'santa',place:'night',action:'fly'},{text:'චිමිනියක් කොහෙවත් නෑ!',actor:'santa',place:'roof',action:'search',mood:'wow'},{text:'සීයේ මට තෑග්ගක් ඕනේ!',actor:'kid',place:'room',action:'gift',mood:'joy'},{text:'අන්තිමට ගෙදර ගියේ ත්‍රීවීල් එකකින්!',actor:'santa',place:'street',action:'drive'}]
+// Portable scene graph. Only geometry and numeric animation data are interpreted.
+let library4={},projectMode='',timingReport={},activeWords=[],lastBuffer
+const bounded=(x,a=0,b=1)=>Math.min(b,Math.max(a,x))
+function storyFrame(g,shot,time,level){
+ const f=bounded((time-shot.at)/(shot.end-shot.at)),pivot=bounded((shot.impact-shot.at)/(shot.end-shot.at),.001,.999)
+ const phase=f<pivot?.5*f/pivot:.5+.5*(f-pivot)/(1-pivot)
+ const ink='#211d39', paths=storyFrame.cache??=new Map()
+ function value(v,p=f,def=0){
+ if(v==null)return def
+ if(Number.isFinite(v))return v
+ if(!Array.isArray(v)||!v.length)return def
+ const a=bounded(p)*(v.length-1),i=Math.floor(a),q=a-i
+ return Number(v[i])+(Number(v[Math.min(i+1,v.length-1)])-Number(v[i]))*q*q*(3-2*q)
+ }
+ function color(c){
+ if(!Array.isArray(c))return c
+ const [y,h,a,b]=c,grad=g.createLinearGradient(0,y,0,h);grad.addColorStop(0,a);grad.addColorStop(1,b);return grad
+ }
+ let budget=3500
+ function draw(nodes,depth=0){
+ if(!Array.isArray(nodes)||depth>15)throw Error('Check layers / asset nesting')
+ for(const n of nodes){
+ if(--budget<0)throw Error('Scene too complex or recursive')
+ let p=n.sync==='hit'?phase:f
+ if(n.window){const [a,b]=n.window;if(p<a||p>b)continue;p=(p-a)/Math.max(.001,b-a)}
+ const wave=n.loop?Math.sin(time*n.loop[0]*Math.PI*2+(n.loop[1]||0)):0
+ g.save()
+ try{
+ const v=k=>value(n[k],p)
+ g.translate(v('x')+wave*v('drift'),v('y')+wave*v('bob'))
+ g.rotate((v('r')+wave*v('swing'))*Math.PI/180)
+ let size=value(n.s,p,1)
+ let sy=value(n.sy,p,1)
+ if(n.voice)sy*=.14+1.1*level
+ if(n.blink)sy*=.06+.94*bounded(Math.abs(Math.sin(time*1.21+.84))*16)
+ g.scale(size*value(n.sx,p,1),size*sy)
+ g.globalAlpha*=bounded(value(n.alpha,p,1))
+ if(n.use){if(!Object.hasOwn(library4,n.use))throw Error('Unknown asset '+n.use);draw(library4[n.use],depth+1)}
+ if(n.parts)draw(n.parts,depth+1)
+ if(n.box||n.oval||n.d){
+ let shape=new Path2D()
+ if(n.box)shape.roundRect(...n.box)
+ else if(n.oval)shape.ellipse(...n.oval,0,0,Math.PI*2)
+ else{if(!paths.has(n.d)){if(paths.size>2000)paths.clear();paths.set(n.d,new Path2D(n.d))}shape=paths.get(n.d)}
+ if(n.glow){g.shadowBlur=bounded(n.glow,0,110);g.shadowColor=typeof n.fill==='string'?n.fill:'#fff3a1'}
+ if(n.fill){g.fillStyle=color(n.fill);g.fill(shape)}
+ if(n.line){g.strokeStyle=n.stroke||ink;g.lineWidth=n.line;g.stroke(shape)}
+ }
+ }finally{g.restore()}
+ }
+ }
+ g.save()
+ try{
+ g.scale(1.5,1.5);g.lineJoin=g.lineCap='round'
+ g.fillStyle=color(shot.sky||[0,1280,'#263269','#ffa460']);g.fillRect(0,0,720,1280)
+ const cam=shot.view||{},cin=$('style').value==='cinema'
+ const z=cin?value(cam.zoom,f,1):1,x=cin?value(cam.x,f,360):360,y=cin?value(cam.y,f,640):640
+ for(const n of shot.layers){
+ const a=n.depth??1
+ g.save()
+ try{g.translate(360,640);g.scale(1+(z-1)*a,1+(z-1)*a);g.translate(-360-(x-360)*a,-640-(y-640)*a);draw([n])}finally{g.restore()}
+ }
+ const vg=g.createRadialGradient(360,515,264,360,615,780)
+ vg.addColorStop(0,'#10103600');vg.addColorStop(1,'#13082986');g.fillStyle=vg;g.fillRect(0,0,720,1280)
+ }finally{g.restore()}
+}
+function storyDraft(raw){
+ const seed=[...raw].reduce((n,c)=>Math.imul(n^c.codePointAt(0),16777619)>>>0,2166136261)
+ let rng=seed
+ const random=()=>((rng=Math.imul(1664525,rng)+1013904223>>>0)/4294967296)
+ const oval=(x,y,w,h,fill,line=0)=>({oval:[x,y,w,h],fill,line})
+ const box=(x,y,w,h,r,fill,line=0)=>({box:[x,y,w,h,r],fill,line})
+ const path=(d,fill,line=0)=>({d,fill,line})
+ const use=(name,x=0,y=0,s=1)=>({use:name,x,y,s})
+ const ink='#211d39',cream='#fff2d3',hue=seed%360,outfit='hsl('+hue+' 72% 49%)',accent='hsl('+((hue+145)%360)+' 89% 62%)'
+ const book={},kind=[['fox',/නරි|නරිය|හිවල|\bfox\b/i],['rabbit',/හාව|හාවා|හාවි|rabbit|bunny/i],['cat',/පූස|බළල|බළා|cat\b|kitten/i],['bird',/කුරුල්ල|කුරුලු|ගිරව|bird|parrot/i],['bear',/වලහ|වලස|bear/i],['robot',/රොබෝ|robot/i],['dog',/බල්ල|බලු|puppy|dog\b/i],['child',/ළම|පුංචි|පොඩි|දරුව|girl|boy|child/i]]
+ function cast(id){
+ if(book[id])return
+ const bot=id==='robot',human=['child','traveler'].includes(id),bird=id==='bird',ears=id==='rabbit'?104:id==='bear'?37:62
+ const fur=({fox:'#fa7439',cat:'#ffa64a',bear:'#a15a45',rabbit:'#fff2ef',dog:'#ca7c44',robot:'#62d8ee',bird:'#1cd5bc'})[id]||['#d88957','#ffcb8f','#a95a37'][seed%3]
+ const head=[]
+ if(!human&&!bot&&!bird)for(const d of [-1,1])head.push({x:68*d,y:-62,r:d*(id==='dog'?119:19),loop:[.73,1],swing:4,parts:id==='fox'||id==='cat'?[path('M-43 29L-15 -91Q-9 -105 2 -90L48 32Z',fur,6),path('M-22 13L-9 -53L24 11Z','#74364b')]:[oval(0,-ears*.42,35,ears,fur,6),oval(0,-ears*.42,18,ears*.72,'#ff9485')]})
+ if(bot)head.push({d:'M0 -85V-143',line:9},oval(0,-148,14,14,accent,5))
+ head.push(bot?box(-125,-90,250,180,48,fur,8):oval(0,0,119,105,fur,6))
+ if(bot)head.push(box(-105,-61,210,126,36,ink))
+ if(human)head.push(path('M-113 5 Q-149 -69 -82 -104 L-96 -126 L-41 -117 Q110 -172 119 -24 L106 1 Q81 -13 55 -63 Q-3 -23 -66 -39 L-74 -21Z',ink,6),box(-110,-92,220,29,14,outfit,4),oval(65,-82,14,14,accent,3))
+ if(!human&&!bot&&!bird)head.push(path('M-104 11 Q-45 -2 0 42 Q51 -4 104 11 Q98 86 0 102 Q-83 92 -104 11Z',cream))
+ for(const d of [-1,1])head.push({x:48*d,y:-6,blink:true,parts:[oval(0,0,22,29,bot?accent:'#fffdf8',4),oval(5,2,13,20,ink),oval(9,-6,5,7,'white')]},oval(d*78,31,19,9,'#ff728491'))
+ if(!human&&!bot)head.push(bird?path('M-20 21L21 21L0 48Z','#ffbf30',4):oval(0,26,14,10,ink))
+ head.push({x:0,y:bot?35:56,voice:true,parts:[oval(0,0,19,13,ink),oval(0,6,10,5,'#fd7979')]})
+ book[id+'Head']=head
+ const torso=[path('M-49 44Q-90 125 -74 184 Q0 216 74 184 Q90 125 49 44Z',[44,201,outfit,ink],6),box(-76,68,152,33,15,accent,5),oval(0,138,16,16,cream,4)]
+ if(id==='fox')torso.unshift({x:-35,y:168,loop:[.68,0],swing:10,parts:[path('M0 5Q-142 38 -180 -103Q-62 -115 0 -21Z',fur,6),path('M-180 -103 Q-142 -111 -92 -82 L-112 -67 L-96 -48 L-144 -35Z',cream)]})
+ book[id+'Coat']=torso
+ for(const pose of ['run','jump','look','idle','wave','drop','fly']){
+ const body=[]
+ for(const d of [-1,1]){
+ body.push({x:d*34,y:180,loop:[1.8,d<0?3.14:0],swing:pose==='run'?29:0,sync:'hit',r:pose==='jump'?[0,15*d,34*d,0,0]:0,parts:[box(-9,0,18,77,9,ink),box(-18,60,47,24,11,ink),box(-10,62,21,5,2,accent)]})
+ body.push({x:d*51,y:95,loop:[pose==='run'?1.8:1,d<0?0:3.14],swing:pose==='run'?31:6,sync:'hit',r:[-18*d,-25*d,-d*(['jump','fly','wave'].includes(pose)?139:pose==='look'?85:24),-d*48,-24*d],parts:[box(-11,0,22,84,10,ink),oval(0,84,19,21,fur,5)]})
+ }
+ body.push(use(id+'Coat'),{...use(id+'Head'),loop:[.65,0],bob:4,sync:'hit',r:pose==='look'?[1,-9,13,11,6]:[2,-6,4,1,2]})
+ book[id+'_'+pose]=body
+ }
+ }
+ const glow={...oval(0,0,54,54,'#ffdf56'),glow:50}
+ book.star=[{...path('M0 -74L20 -24L74 -18L34 15L44 66L0 39L-44 66L-34 15L-74 -18L-20 -24Z','#ffda43',5),glow:44},oval(-12,0,5,8,ink),oval(12,0,5,8,ink)]
+ book.ball=[oval(0,0,58,58,'#e4435a',6),path('M-53 -17Q-5 7 43 -36L56 -5Q9 42 -52 15Z',cream),oval(-18,-32,11,8,'white')]
+ book.kite=[path('M0 80 Q-79 127 -20 196 Q-1 222 -29 267',null,4),path('M0 -76L64 -4L0 90L-64 -4Z',outfit,5),path('M0 -76V90L64 -4Z',accent,3),path('M-64 -4H64',null,4)]
+ book.fish=[path('M-49 0L-106 -48V48Z','#ffb437',5),oval(0,0,67,44,'#ff8e42',5),oval(31,-5,13,14,cream),oval(35,-5,7,8,ink)]
+ book.gift=[box(-66,-48,132,109,8,outfit,6),box(-75,-55,150,29,8,accent,6),box(-12,-59,24,118,3,cream,4),oval(-17,-65,22,13,accent,5),oval(17,-65,22,13,accent,5)]
+ book.rocket=[path('M-25 29L0 126L25 29Z','#ffa62b'),path('M0 -104Q55 -60 37 63H-37Q-55 -60 0 -104Z',cream,6),oval(0,-11,21,21,'#479bd8',5),path('M-39 -44Q-22 -92 0 -104Q22 -92 39 -44Z','#fc4653',4)]
+ const places=[['space',/අභ්‍යවකාශ|අහසේ තරු|රොකට්|space|rocket/i],['sea',/මුහුද|වෙරළ|සාගර|දූපත|beach|sea\b|ocean/i],['city',/නගර|පාරේ|පාසල|පාසල්|බස්|city|street|school/i],['forest',/කැල|වනය|වනාන්තර|forest|jungle/i],['hill',/කන්ද|කඳු|mountain|hill/i],['home',/ගෙදර|ගෙට|කාමර|home|room/i]]
+ const props=[['star',/තරුව|තරු|star\b/i],['fish',/මාළුව|මාලු|fish/i],['ball',/බෝල|පන්දුව|ball\b/i],['kite',/සරුංගල|kite\b/i],['gift',/තෑගි|තෑග්ග|gift|present/i],['rocket',/රොකට්|rocket/i]]
+ const find=(list,x)=>list.find(([n,r])=>r.test(x))?.[0]
+ function set(place,dark){
+ const name=place+(dark?'D':'L')
+ if(book[name])return name
+ const back=[],front=[]
+ back.push(box(-500,-500,1750,2400,0,[-50,1020,...(dark?['#121037','#6854a8']:['#438cd0','#ffdf9c'])]))
+ if(dark)for(let j=0;j<52;j++)back.push({...oval(random()*840-60,random()*730,2+random()*2,3,'#fffacb'),loop:[.2,random()*6],bob:9})
+ back.push({...glow,x:485+random()*110,y:205+random()*91,s:1.85,fill:dark?'#fff0c0':'#ffda62'})
+ if(place==='space'){back.push(oval(145,464,145,145,'#b95284',6),{...oval(0,0,200,40,null,23),stroke:'#ffc489',r:-24,x:145,y:464})}
+ else{
+ for(let j=-1;j<7;j++){
+ let x=j*166,y=494+random()*230
+ if(place==='city'){back.push(box(x,y-155,163,710,12,j%2?'#275276':'#3d6689',4));for(let k=0;k<8;k++)back.push(box(x+22+k%2*69,y-129+Math.floor(k/2)*82,43,53,6,k%3?'#ffd676':'#6292a7'))}
+ else if(place==='hill')back.push({x,y,parts:[path('M-331 416L0 -279L339 416Z','#446699'),path('M-89 -91L0 -279L88 -92L23 -141L-9 -91L-23 -153Z',cream)]})
+ else back.push(oval(x,y+260,242,302,'#395a79'))
+ }
+ if(place==='forest'||place==='valley')for(let j=0;j<10;j++){
+ let x=120*j-165,y=180+random()*360
+ back.push(box(x,y,44+random()*52,820,22,'#243c54'))
+ for(let k=0;k<4;k++)back.push(oval(x+random()*137-48,y-random()*107,99,119,dark?'#21485a':'#20756d'))
+ }
+ back.push(box(-500,786,1800,1000,0,[780,1320,...(place==='sea'?['#21cfe6','#163f89']:place==='city'?['#786893','#292441']:dark?['#326269','#102139']:['#80bc72','#267575'])]))
+ if(place==='sea')for(let j=0;j<25;j++)back.push({...oval(random()*1040-120,803+random()*477,44,4,'#eaffff9e'),loop:[.21,j],drift:44,bob:6})
+ if(place==='home'){back.push(box(-400,-300,1600,1140,0,'#ee9860'),box(64,119,466,480,19,'#272044',8),box(83,139,428,440,8,[139,580,'#344a95','#e7889a']),oval(378,273,69,69,cream),box(282,133,23,454,0,ink),box(68,354,456,23,0,ink),box(-400,802,1666,962,4,'#985746'))}
+ for(let j=0;j<22;j++)front.push({x:random()*820-41,y:1022+random()*230,loop:[.21,j],swing:7,parts:[oval(0,0,random()*66+42,98,place==='sea'?'#174479':place==='city'||place==='home'?'#282440':'#143d46')]})
+ }
+ book[name]=back;book[name+'Front']=front;return name
+ }
+ let actor=find(kind,raw)||'traveler',place=find(places,raw)||'valley',dark=/night|රෑ|රාත්‍රි|රාත්‍රී|තරු|glow/i.test(raw),object
+ const shots=splitScript(raw).map((text,j)=>{
+ actor=find(kind,text)||actor;place=find(places,text)||place
+ if(/morning|උදේ|දවල්/i.test(text))dark=false
+ if(/night|රෑ|රාත්‍රි|රාත්‍රී/i.test(text))dark=true
+ const explicit=find(props,text);object=explicit||object
+ const bg=set(place,dark||place==='space')
+ cast(actor)
+ const actions=[['jump',/jump\w*|leap\w*|පැන්න\S*|පනින\S*|පැනලා/i],['run',/walk\w*|runn?\w*|ran\b|දුව\S*|දිව්\S*|ගියා|ඇවිද\S*/i],['drop',/වැටු\S*|fell|fall\w*/i],['fly',/පියාඹ\S*|ඉගිල\S*|fly\w*|flew/i],['look',/spot\w*|saw|look\w*|දැක\S*|දැක්\S*|බැල\S*|පුදුම\S*/i],['wave',/wave\w*|hello|අත වැනු\S*|කිව්\S*|හිනා\S*/i]]
+ const pose=find(actions,text)||'idle',cue=actions.find(([a])=>a===pose)?.[1].exec(text)?.[0]||props.find(([a])=>a===explicit)?.[1].exec(text)?.[0]||text.split(/\s+/)[0]
+ const thing=explicit&&!find(kind,text)&&['jump','drop','fly'].includes(pose)
+ const run=pose==='run',jump=pose==='jump'&&!thing,look=pose==='look',x=run?[132,252,333,376,386]:object?251:350
+ const y=jump?[644,681,362,646,644]:pose==='fly'&&!thing?[644,601,424,375,351]:pose==='drop'&&!thing?[315,420,644,621,644]:[644,651,639,644,644]
+ const layers=[{...use(bg),depth:.34},{...oval(0,0,145,24,'#10102e60'),x,y:941,s:jump?[1,1,.56,1,1]:1,sync:'hit'},
+ {...use(actor+'_'+(thing?'look':pose)),x,y,s:1.11,loop:[run?3.6:.47,0],bob:run?7:2,sync:'hit',r:jump?[0,7,-6,3,0]:0,depth:1}]
+ if(object)layers.push({...use(object),sync:'hit',x:thing?[530,534,510,525,539]:524,y:thing?(pose==='drop'?[186,350,805,736,803]:[563,579,238,319,335]):416,loop:[.48,0],bob:14,swing:9,s:explicit&&!thing?[0,0,1.14,1,1]:1,depth:1.12})
+ layers.push({...use(bg+'Front'),depth:1.35})
+ const view=run?{zoom:[1.19,1.13],x:[274,383]}:look?{zoom:[1,1.24],y:[640,562]}:jump||thing?{zoom:[1.03,1.12,1.04],y:[640,501,640]}:{zoom:j%2?[1.22,1.07]:[1,1.14],y:[640,585]}
+ return {text,actor,place,action:pose,cue,layers,view,sfx:jump?'shock':explicit?'gift':run?'walk':false}
+ })
+ library4=book;projectMode='Auto draft';return shots
+}
+
+function speechPlan(obj,fit,gaps,rows){
+ const canonical=x=>x.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'')
+ const terms=x=>x.trim().split(/\s+/).filter(canonical)
+ const words=scenes.flatMap(s=>terms(s.text)),count=words.length
+ const matches=new Map()
+ for(const row of obj.anchors||[]){
+ const [j,a,b]=row
+ if(Number.isInteger(j)&&j>=0&&j<count&&a>=0&&b>a&&b<=duration+.15)matches.set(j,row)
+ }
+ const mode=rows?'captions':!auto?'timed':scenes[0].take?'staged':matches.size?'speech + estimates':'estimated'
+ timingReport={mode,seconds:stampNum(duration),wordMatches:matches.size,scriptWords:count,pauses:gaps.map(x=>x.map(stampNum)),recognition:obj.recognition||null}
+ if(!count||!volume.length||scenes[0].take||rows)return
+ // Use matched words as hard boundaries and distribute only unmatched spans by speech mass.
+ if(auto&&matches.size){
+ const points=[[0,0]]
+ for(const [j,a,b] of matches.values()){
+ if(j>points.at(-1)[0]&&a>points.at(-1)[1]&&a<duration-.04)points.push([j,a])
+ }
+ points.push([count,duration])
+ const mapped=j=>{
+ const i=points.findIndex(x=>x[0]>j)
+ if(i<1)return duration
+ const [l,a]=points[i-1],[r,b]=points[i]
+ return fit(a,b,(j-l)/(r-l))
+ }
+ let index=0
+ const candidate=scenes.map(s=>{let a=mapped(index);index+=terms(s.text).length;return a})
+ if(candidate.every((x,j)=>!j||x>candidate[j-1]+.04))scenes.forEach((s,j)=>s.at=candidate[j])
+ }
+ // For sentence boundaries, score ordered pauses against expected pronunciation length.
+ if(auto&&!matches.size&&scenes.length>1&&scenes.length<180){
+ const expected=scenes.map(s=>s.at)
+ const weight=scenes.map(s=>Math.max(1,wordWeight(s.text))),total=weight.reduce((a,b)=>a+b,0)
+ const mass=[0]
+ for(const v of volume)mass.push(mass.at(-1)+(v<.075?.008:.82+.18*Math.min(1,v*3)))
+ const m=t=>mass[Math.min(volume.length,Math.round(t*30))]/mass.at(-1)
+ let choices=[{at:0,score:0,route:[0]}]
+ for(let j=1;j<=scenes.length;j++){
+ const end=j===scenes.length,phrase=/[.!?…]$/.test(scenes[j-1].text.trim()),near=expected[j]
+ const nodes=end?[[duration,0]]:[[near,phrase?.8:.12],...gaps.filter(([a,b])=>Math.abs(b-near)<Math.min(2.4,duration*.17)&&b-a>.18).map(([a,b])=>[b-.05,Math.max(0,.36-(b-a))])]
+ const next=[]
+ for(const [at,cost] of nodes){
+ let best
+ for(const prior of choices){
+ if(at-prior.at<.09)continue
+ const ratio=(m(at)-m(prior.at))*total/weight[j-1]
+ const score=prior.score+cost+Math.log(Math.max(.02,ratio))**2*3+(end?0:(at-near)**2*.14)
+ if(!best||score<best.score)best={at,score,route:prior.route.concat(at)}
+ }
+ if(best)next.push(best)
+ }
+ if(!next.length)return
+ choices=next
+ }
+ scenes.forEach((s,j)=>s.at=choices[0].route[j])
+ }
+ let offset=0
+ for(const s of scenes){
+ if(!Number.isFinite(s.hit)&&s.cue){
+ const k=terms(s.text).findIndex(x=>canonical(x)===canonical(terms(s.cue)[0]||''))
+ if(k>=0&&matches.has(offset+k))s.hit=matches.get(offset+k)[1]
+ }
+ offset+=terms(s.text).length
+ }
+}
+function voiceStats(){
+ const data={...timingReport,shots:scenes.map(s=>({at:stampNum(s.at),end:stampNum(s.end),hit:stampNum(s.impact),text:s.text,cue:s.cue||''}))}
+ const a=document.createElement('a')
+ a.download='voice-map.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+
+const oldDemo=[{text:'නත්තල් සීයා ලංකාවට ආවා!',actor:'santa',place:'night',action:'fly'},{text:'චිමිනියක් කොහෙවත් නෑ!',actor:'santa',place:'roof',action:'search',mood:'wow'},{text:'සීයේ මට තෑග්ගක් ඕනේ!',actor:'kid',place:'room',action:'gift',mood:'joy'},{text:'අන්තිමට ගෙදර ගියේ ත්‍රීවීල් එකකින්!',actor:'santa',place:'street',action:'drive'}]
+const sample4='පුංචි නරියා කැලේ ඇවිදගෙන ගියා. හදිසියේ එයා තරුවක් දැක්කා! තරුව උඩට පැන්නා. නරියත් උඩට පැන්නා!'
 let ac,buffer,clip,source,recorder,stream,monitor,busy=false,token=0,scenes=[],cues=[],volume=[],duration=12,draw,auto=true,ready=false
 const urls=[],voice=$('voice'),seek=$('seek'),story=$('story'),font=$('font')
 function clearLinks(){urls.splice(0).forEach(v=>URL.revokeObjectURL(v));$('links').replaceChildren()}
@@ -543,29 +781,29 @@ function splitScript(str){
 }
 
 function parse(raw){
+ library4={};projectMode='Classic'
  const str=raw.trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim()
- if(!str)return structuredClone(demo)
+ if(!str)return storyDraft(sample4)
  if(str.startsWith('[')||str.startsWith('{')){
  const parsed=JSON.parse(str),arr=Array.isArray(parsed)?parsed:parsed.shots
+ if(!arr&&typeof parsed.script==='string')return parse(parsed.script)
+ library4=parsed.assets||{}
+ if(Array.isArray(arr)&&arr.some(x=>x.layers))projectMode='Custom art'
+ 
  if(!Array.isArray(arr)||!arr.length||arr.some(s=>!s||typeof s.text!=='string'||!s.text.trim()||(s.prop&&typeof s.prop!=='string')))throw Error('JSON එකේ සෑම දර්ශනයකටම text අවශ්‍යයි.')
- return arr.map((s,j)=>({...detect(s.text,j),...s,prop:s.prop?.slice(0,24)}))
+ return arr.map((s,j)=>s.layers?{...s}:{...detect(s.text,j),...s,prop:s.prop?.slice(0,24)})
  }
  const clean=str.replace(/^[\s\S]{0,350}?voice[\s-]*over\s+script\s*[:–—-]?\s*/i,'').replace(/[\p{Extended_Pictographic}\ufe0f]+/gu,' ').replace(/[“”]/g,'').trim()||str
  const special=holiday(clean);if(special)return special
- let hero=/නත්තල් සීය/.test(str)?'santa':'kid',location='town';return splitScript(clean).map((text,j)=>{
- const shot=detect(text,j)
- if(/නත්තල් සීය|සීයගේ|පොලිසි|ළමයා|සීයේ|ලයිසන්/.test(text))hero=shot.actor
- if(/ගෙදර|කාමර|වහල|චිමිනි|පොලි|වාහන|ත්‍රීවීල්|රෑ|රාත්‍රී/.test(text))location=shot.place
- const found=text.match(/තරු|පුදුම|බල්ල|තෑගි|ත්‍රීවීල්|ෆෝන්|හෙව්වා|හිනා|ගියා|ඇවිද|නෑ/)
- return {...shot,actor:hero,place:location,cue:found?.[0],camera:shot.action==='walk'?'track':shot.action==='shock'?'reaction':j%5===0?'wide':j%5===2?'close':j%5===4?'pull':'push'}
- })
+ return storyDraft(clean)
 }
 function analyze(audio){
- const data=audio.getChannelData(0),rate=audio.sampleRate,env=[]
- for(let i=0;i<audio.duration*30;i++){let sum=0,a=Math.floor(i*rate/30),b=Math.min(data.length,Math.floor((i+1)*rate/30))
- for(let j=a;j<b;j++)sum+=Math.abs(data[j])
+ const data=Array.from({length:audio.numberOfChannels},(_,j)=>audio.getChannelData(j)),rate=audio.sampleRate,env=[]
+ for(let i=0;i<audio.duration*30;i++){let sum=0,a=Math.floor(i*rate/30),b=Math.min(audio.length,Math.floor((i+1)*rate/30))
+ for(let j=a;j<b;j++)for(const ch of data)sum+=Math.abs(ch[j])/data.length
  env.push(Math.min(1,12*sum/Math.max(1,b-a)))}
- return env
+ const sorted=env.slice().sort((a,b)=>a-b),loud=sorted[Math.floor(env.length*.94)]||1
+ return env.map(v=>Math.min(1,v/Math.max(.02,loud)))
 }
 let imported=null,cutEdit=null
 const shotsUI=$('shots'),meter=$('meter'),stampNum=n=>Number(n.toFixed(3))
@@ -591,8 +829,8 @@ function cutList(){
  waveform()
 }
 function savePlan(){
- const shots=scenes.map(({end,impact,...s})=>({...s,at:stampNum(s.at),hit:stampNum(impact)}))
- return {shots,cues,duration,style:$('style').value,font:font.value,fx:$('fx').checked}
+ const shots=scenes.map(({end,impact,...s})=>({...s,at:s.at,hit:impact}))
+ return {assets:library4,analysis:timingReport,shots,cues,duration,style:$('style').value,font:font.value,fx:$('fx').checked}
 }
 function downloadPlan(){
  const a=document.createElement('a')
@@ -600,6 +838,7 @@ function downloadPlan(){
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 function bindTiming(){
+ $('voiceMap').onclick=()=>{if(!buffer)return say('මුලින් voice recording එක තෝරන්න.');try{plan();voiceStats()}catch(e){say(e.message)}}
  $('new').onclick=()=>{
  if((story.value||buffer||$('links').childElementCount)&&!confirm('Video සහ plan එක download කළාද? New video එකට මේ inputs clear වෙනවා.'))return
   $('voice').previousElementSibling.textContent='02　Voice recording';voice.value=story.value=$('inPlan').value=$('subFile').value=''
@@ -608,7 +847,7 @@ function bindTiming(){
  say('New video · අලුත් script එකයි audio එකයි දාන්න. Style සහ font settings තියාගත්තා.')
  }
  $('outPlan').onclick=()=>{try{plan();downloadPlan()}catch(e){say(e.message)}}
- $('inPlan').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const txt=await f.text();parse(txt);const project=JSON.parse(txt)
+ $('inPlan').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const txt=await f.text();const project=JSON.parse(txt)
  if(['cinema','calm'].includes(project.style))$('style').value=project.style
  if(['Samantha','SL-Madhura','Noto Sans Sinhala'].includes(project.font))font.value=project.font
  if(typeof project.fx==='boolean')$('fx').checked=project.fx
@@ -689,6 +928,8 @@ function plan(){
  if(best)s.at=best[0]
  }
  }
+ speechPlan(obj,fit,gaps,rows)
+ $('report').textContent=projectMode+' · '+timingReport.mode+' · '+gaps.length+' pauses · '+timingReport.wordMatches+' matched words'
  if(scenes.some((s,i)=>!Number.isFinite(s.at)||(i?s.at<=scenes[i-1].at:s.at!==0)||s.at>=duration))throw Error('Shot times 0s සිට පිළිවෙළට audio එක ඇතුළේ යොදන්න.')
  if(rows)cues=rows.map(([a,b,x,h])=>[a,Math.min(b,duration),x,!!h])
  for(let [j,s] of scenes.entries()){
@@ -711,6 +952,21 @@ function plan(){
  if(rows&&pos>=0){const c=cues.find(([a,b,x])=>a>=s.at-.04&&a<s.end&&x.includes(s.cue));if(c)hit=c[0]}
  s.impact=Math.max(s.at,Math.min(s.end-.001,Number.isFinite(s.hit)?s.hit:hit))
  }
+ if(!rows&&obj.anchors?.length&&!scenes[0].take){
+ const norm=x=>x.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'')
+ const dict=new Map(obj.anchors.map(([i,a,b])=>[i,[a,b]]))
+ let w=0
+ for(let j=0;j<cues.length;j++){
+ const c=cues[j],first=dict.get(w)
+ w+=c[2].split(/\s+/).filter(norm).length
+ const last=dict.get(w-1),prior=cues[j-1],next=cues[j+1]
+ if(first&&first[0]>(prior?prior[0]+.04:-1)&&first[0]<c[1]-.04){
+ c[0]=first[0];if(prior)prior[1]=Math.min(prior[1],c[0])
+ }
+ if(last&&last[1]>c[0]+.04)c[1]=Math.min(last[1]+.055,next?next[0]:duration)
+ }
+ }
+ timingReport.actions=scenes.map(s=>({at:s.at,hit:s.impact,end:s.end,cue:s.cue||'',action:s.action||s.take||'',subject:s.actor||'',setting:s.place||''}))
  seek.max=duration;cutList()
 }
 function mixScore(){
@@ -726,7 +982,7 @@ function mixScore(){
  samples[pos+k]+=amp*(Math.sin(phase)+.26*Math.sin(2.01*phase))*Math.min(1,u*145)*Math.exp(-5*p)*(1-p)
  }}
  for(const s of scenes){
- const a=s.impact,name=s.take||s.action
+ const a=s.impact,name=typeof s.sfx==='string'?s.sfx:s.take||s.action
  if(s.sfx===false)continue
  if(['gift','wish','gifts','kidSmile','moonFlight','wave','phone'].includes(name)){
  tone(a,786,786,.49,.033);tone(a+.1,1178,1178,.57,.029)
@@ -741,19 +997,20 @@ function mixScore(){
 }
 function frame(t){
  const s=scenes.findLast(x=>x.at<=t)||scenes[0]
- draw(t,s,Math.min(1,(t-s.at)/Math.max(.001,s.end-s.at)),volume[Math.floor(t*30)]||0)
+ if(s.layers)storyFrame(ctx,s,t,s.silent?0:volume[Math.round(t*30)]||0)
+ else draw(t,s,Math.min(1,(t-s.at)/Math.max(.001,s.end-s.at)),volume[Math.floor(t*30)]||0)
  const c=cues.find(x=>x[0]<=t&&x[1]>t)
  if(c){ctx.save();ctx.textAlign='center';let n=95
  const accent=font.selectedIndex===1
  while(n>30&&drawLabel(ctx,c[2],0,0,n,'white',Infinity,accent,true)>875)n-=2
- drawLabel(ctx,c[2],526,1370,n,c[3]?'#ffda45':'#fffdf3',900,accent);ctx.restore()}
+ drawLabel(ctx,c[2],526,s.layers?1512:1370,n,c[3]?'#ffda45':'#fffdf3',900,accent);ctx.restore()}
  seek.value=t;$('clock').textContent=t.toFixed(1)+' / '+duration.toFixed(1)+' s'
 }
 const ts=x=>new Date(Math.round(x*1000)).toISOString().slice(11,23).replace('.',',')
 function subs(){return cues.map(([a,b,x],j)=>[j+1,ts(a)+' --> '+ts(b),x,''].join('\n')).join('\n')}
 function update(){if(!ready||busy)return;clearLinks();try{plan();frame(0);say(imported?'SRT synced · '+scenes.length+' shots':auto?'Auto sync (estimate) · '+scenes.length+' දර්ශන':'Timed shots · '+scenes.length)}catch(e){say(e.message)}}
 function lock(on){
- busy=on;for(const x of [voice,story,font,$('play'),$('save'),$('sample'),seek,...['new','shots','style','fx','cut','hit','useSub','noSub','loadPlan','outPlan'].map($)])x.disabled=on
+ busy=on;for(const x of [voice,story,font,$('play'),$('save'),$('sample'),seek,...['voiceMap','new','shots','style','fx','cut','hit','useSub','noSub','loadPlan','outPlan'].map($)])x.disabled=on
  $('stop').disabled=!on
 }
 function close(){token++;if(source){source.onended=null;try{source.stop()}catch{}source.disconnect();source=null}
@@ -801,7 +1058,7 @@ async function start(save){
  }catch(e){close();say(e.message)}
 }
 $('play').onclick=()=>start(false);$('save').onclick=()=>start(true)
-$('sample').onclick=()=>{if(story.value.trim()&&!confirm('දැනට ඇති පිටපත උදාහරණයෙන් මාරු කරන්නද?'))return;imported=null;story.value=JSON.stringify(demo,null,2);update()}
+$('sample').onclick=()=>{if(story.value.trim()&&!confirm('දැනට ඇති පිටපත උදාහරණයෙන් මාරු කරන්නද?'))return;imported=null;story.value=JSON.stringify({"assets":{"bubble":[{"oval":[0,0,24,24],"fill":"#6adfef33","line":2,"stroke":"#7ff8ff99"},{"oval":[-7,-12,6,4],"fill":"#d5fcfe","line":0}],"reef":[{"d":"M-245 768Q180 681 475 756T1024 651V1530H-245Z","fill":[710,1150,"#39a596","#163258"],"line":0},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":-181,"y":851,"s":0.6133652976268155,"swing":7,"loop":[0.18,0]},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":-27,"y":851,"s":0.5487845906044303,"swing":7,"loop":[0.18,1]},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":127,"y":851,"s":0.37974837701040776,"swing":7,"loop":[0.18,2]},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":281,"y":851,"s":0.9039245319901658,"swing":7,"loop":[0.18,3]},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":435,"y":851,"s":0.2846332389384088,"swing":7,"loop":[0.18,4]},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":589,"y":851,"s":0.6420030976375901,"swing":7,"loop":[0.18,5]},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":743,"y":851,"s":0.9267745384229954,"swing":7,"loop":[0.18,6]},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":897,"y":851,"s":0.3381865459717608,"swing":7,"loop":[0.18,7]}],"beams":[{"d":"M-88 -190H46L-289 868H-604Z","fill":"#9ffeff12","line":0,"x":211,"loop":[0.07,211],"drift":29},{"d":"M-88 -190H46L-289 868H-604Z","fill":"#9ffeff12","line":0,"x":431,"loop":[0.07,431],"drift":29},{"d":"M-88 -190H46L-289 868H-604Z","fill":"#9ffeff12","line":0,"x":536,"loop":[0.07,536],"drift":29},{"d":"M-88 -190H46L-289 868H-604Z","fill":"#9ffeff12","line":0,"x":731,"loop":[0.07,731],"drift":29},{"d":"M-88 -190H46L-289 868H-604Z","fill":"#9ffeff12","line":0,"x":911,"loop":[0.07,911],"drift":29},{"use":"bubble","x":567,"y":[951,-70],"s":0.5223514965164019,"loop":[0.38,0],"drift":13},{"use":"bubble","x":173,"y":[1040,141],"s":0.6517372940520787,"loop":[0.38,1],"drift":13},{"use":"bubble","x":432,"y":[480,-4],"s":0.23804707743058903,"loop":[0.38,2],"drift":13},{"use":"bubble","x":113,"y":[455,169],"s":0.6056007462428605,"loop":[0.38,3],"drift":13},{"use":"bubble","x":604,"y":[384,106],"s":0.5579650645906867,"loop":[0.38,4],"drift":13},{"use":"bubble","x":104,"y":[618,14],"s":0.4910568807281154,"loop":[0.38,5],"drift":13},{"use":"bubble","x":431,"y":[409,46],"s":0.6285999819765707,"loop":[0.38,6],"drift":13},{"use":"bubble","x":406,"y":[607,84],"s":0.5695162064213525,"loop":[0.38,7],"drift":13},{"use":"bubble","x":204,"y":[1045,-88],"s":0.6100364492721027,"loop":[0.38,8],"drift":13},{"use":"bubble","x":56,"y":[707,161],"s":0.1807028349758702,"loop":[0.38,9],"drift":13},{"use":"bubble","x":242,"y":[754,-33],"s":0.6591272849304265,"loop":[0.38,10],"drift":13},{"use":"bubble","x":3,"y":[444,206],"s":0.21464880138096215,"loop":[0.38,11],"drift":13},{"use":"bubble","x":207,"y":[658,-86],"s":0.6176356265577084,"loop":[0.38,12],"drift":13},{"use":"bubble","x":136,"y":[872,-82],"s":0.3904659657866151,"loop":[0.38,13],"drift":13},{"use":"bubble","x":586,"y":[828,185],"s":0.6341372650484872,"loop":[0.38,14],"drift":13},{"use":"bubble","x":430,"y":[390,113],"s":0.2114554058794392,"loop":[0.38,15],"drift":13},{"use":"bubble","x":95,"y":[1037,206],"s":0.18430717185200757,"loop":[0.38,16],"drift":13},{"use":"bubble","x":623,"y":[362,-63],"s":0.25659681515347377,"loop":[0.38,17],"drift":13},{"use":"bubble","x":699,"y":[940,-14],"s":0.5321868498297045,"loop":[0.38,18],"drift":13},{"use":"bubble","x":589,"y":[355,-28],"s":0.6038228350070982,"loop":[0.38,19],"drift":13}],"arm":[{"d":"M-32 0C-61 114 -135 60 -120 22C-175 80 -112 134 -57 135 Q12 138 35 22Z","fill":[-12,134,"#ff8292","#c63578"],"line":6},{"oval":[-52,111,9,8],"fill":"#ffaba0","line":0},{"oval":[-86,106,8,7],"fill":"#ffaba0","line":0}],"pearl":[{"oval":[0,0,52,52],"fill":[-52,52,"#fffefa","#3eefff"],"line":4,"glow":68},{"oval":[-17,-22,11,9],"fill":"white","line":0},{"d":"M0 -40L6 -5L39 0L4 7L0 39L-6 7L-36 0L-5 -7Z","fill":"#fff3e1","line":0,"x":27,"y":-34,"loop":[0.41,0],"swing":30}],"coral":[{"d":"M0 8Q26 -69 11 -160M11 -30Q85 -74 72 -134M13 -71Q-64 -105 -66 -152","fill":null,"line":27,"stroke":"#e56a7d"},{"oval":[0,0,65,35],"fill":"#1f365d","line":0}],"close":[{"use":"coral","x":17,"y":1042,"s":1.33},{"use":"coral","x":682,"y":990,"s":1.72},{"oval":[-184,1081,111,86],"fill":"#183854","line":0},{"oval":[-92,1116,111,86],"fill":"#183854","line":0},{"oval":[0,1113,111,86],"fill":"#183854","line":0},{"oval":[92,1071,111,86],"fill":"#183854","line":0},{"oval":[184,1066,111,86],"fill":"#183854","line":0},{"oval":[276,1095,111,86],"fill":"#183854","line":0},{"oval":[368,1088,111,86],"fill":"#183854","line":0},{"oval":[460,1058,111,86],"fill":"#183854","line":0},{"oval":[552,1103,111,86],"fill":"#183854","line":0},{"oval":[644,1079,111,86],"fill":"#183854","line":0},{"oval":[736,1110,111,86],"fill":"#183854","line":0},{"oval":[828,1099,111,86],"fill":"#183854","line":0},{"oval":[920,1089,111,86],"fill":"#183854","line":0},{"oval":[1012,1093,111,86],"fill":"#183854","line":0}],"pipi":[{"use":"arm","x":-63,"y":57,"s":0.93,"loop":[0.68,0],"swing":14},{"use":"arm","x":61,"y":44,"s":1,"sx":-1,"loop":[0.64,2],"swing":11},{"use":"arm","x":-17,"y":83,"s":0.75,"r":-36,"loop":[0.59,2],"swing":17},{"use":"arm","x":24,"y":84,"s":0.65,"sx":-1,"r":32,"loop":[0.6,1],"swing":12},{"oval":[0,-11,153,145],"fill":[-155,132,"#ffbe94","#ff5386"],"line":7},{"oval":[-85,-103,26,12],"fill":"#ffe5a8","line":0},{"oval":[-40,-125,12,6],"fill":"#ffe5a8","line":0},{"x":-57,"y":-4,"blink":true,"parts":[{"oval":[0,0,41,51],"fill":"#fff3e1","line":5},{"oval":[12,1,22,32],"fill":"#211d39","line":0},{"oval":[18,-11,8,10],"fill":"white","line":0}]},{"oval":[-97,46,20,12],"fill":"#ed446f","line":0},{"x":57,"y":-4,"blink":true,"parts":[{"oval":[0,0,41,51],"fill":"#fff3e1","line":5},{"oval":[12,1,22,32],"fill":"#211d39","line":0},{"oval":[18,-11,8,10],"fill":"white","line":0}]},{"oval":[97,46,20,12],"fill":"#ed446f","line":0},{"voice":true,"y":57,"parts":[{"oval":[0,0,18,16],"fill":"#211d39","line":0},{"oval":[0,6,11,6],"fill":"#ff9793","line":0}]},{"d":"M-89 -121Q-81 -218 2 -211 Q83 -210 89 -126Z","fill":"#ffc036","line":6},{"d":"M-111 -121Q-25 -149 116 -127L111 -106Q0 -117 -111 -101Z","fill":"#ffde78","line":6},{"oval":[24,-174,30,30],"fill":"#4b3752","line":6},{"oval":[24,-174,20,20],"fill":"#a4fffc","line":3,"glow":29}],"shell":[{"d":"M-108 0Q-81 114 103 0Z","fill":"#e98793","line":6},{"d":"M-95 0Q-150 -85 -106 -114 Q-43 -165 4 -122 Q80 -167 116 -69L94 0Z","fill":[-141,0,"#ffb795","#973c79"],"line":5,"sync":"hit","sy":[0.08,0.12,1,1,1]}]},"shots":[{"text":"මුහුදු පතුලේ පුංචි බූවල්ලෙක් හිටියා.","cue":"බූවල්ලෙක්","action":"swim","actor":"pipi","place":"reef","sky":[0,1100,"#0db6ce","#141844"],"view":{"zoom":[1,1.08],"x":360,"y":[640,548]},"layers":[{"use":"beams","x":0,"y":0,"s":1,"depth":0.24},{"use":"reef","x":0,"y":0,"s":1,"depth":0.67},{"oval":[259,804,141,27],"fill":"#18274766","line":0},{"use":"shell","x":530,"y":796,"s":1,"sy":0.1},{"use":"pipi","x":[-45,159,247,245,245],"y":504,"s":0.97,"loop":[0.52,0],"bob":11,"swing":4,"sync":"hit","r":[-9,0,9,3,0]},{"use":"close","x":0,"y":0,"s":1,"depth":1.22}],"sfx":false},{"text":"එකපාරටම බෙල්ලෙක් කට ඇරියා!","cue":"ඇරියා","action":"open","actor":"pipi","place":"reef","sky":[0,1100,"#0db6ce","#141844"],"view":{"zoom":[1,1.17],"x":360,"y":[640,548]},"layers":[{"use":"beams","x":0,"y":0,"s":1,"depth":0.24},{"use":"reef","x":0,"y":0,"s":1,"depth":0.67},{"oval":[259,804,141,27],"fill":"#18274766","line":0},{"use":"shell","x":530,"y":796,"s":1,"sy":1},{"use":"pipi","x":230,"y":504,"s":0.97,"loop":[0.52,0],"bob":11,"swing":4,"sync":"hit","r":[-9,0,9,3,0]},{"use":"close","x":0,"y":0,"s":1,"depth":1.22}],"sfx":"stop"},{"text":"ඇතුළේ දිලිසෙන මුතු ඇටයක්!","cue":"මුතු","action":"glow","actor":"pipi","place":"reef","sky":[0,1100,"#0db6ce","#141844"],"view":{"zoom":[1,1.36,1.19],"x":[360,431],"y":[640,548]},"layers":[{"use":"beams","x":0,"y":0,"s":1,"depth":0.24},{"use":"reef","x":0,"y":0,"s":1,"depth":0.67},{"oval":[259,804,141,27],"fill":"#18274766","line":0},{"parts":[{"d":"M-116 0 Q0 -165 116 0 Q0 124 -116 0Z","fill":"#df7b99","line":5}],"x":533,"y":792},{"use":"pearl","x":531,"y":[713,705,526,538,530],"s":[0.3,0.5,1.25,1,1],"sync":"hit","bob":12,"loop":[0.64,1]},{"use":"pipi","x":230,"y":504,"s":0.97,"loop":[0.52,0],"bob":11,"swing":4,"sync":"hit","r":[-9,0,9,3,0]},{"use":"close","x":0,"y":0,"s":1,"depth":1.22}],"sfx":"gift"},{"text":"ඒක දැකලා බූවල්ලා උඩ පැන්නා!","cue":"පැන්නා","action":"leap","actor":"pipi","place":"reef","sky":[0,1100,"#0db6ce","#141844"],"view":{"zoom":[1.12,1],"x":360,"y":[640,548]},"layers":[{"use":"beams","x":0,"y":0,"s":1,"depth":0.24},{"use":"reef","x":0,"y":0,"s":1,"depth":0.67},{"oval":[259,804,141,27],"fill":"#18274766","line":0},{"parts":[{"d":"M-116 0 Q0 -165 116 0 Q0 124 -116 0Z","fill":"#df7b99","line":5}],"x":533,"y":792},{"use":"pearl","x":531,"y":530,"s":1,"sync":"hit","bob":12,"loop":[0.64,1]},{"use":"pipi","x":230,"y":[537,585,318,481,502],"s":0.97,"loop":[0.52,0],"bob":11,"swing":4,"sync":"hit","r":[-9,0,9,3,0]},{"use":"close","x":0,"y":0,"s":1,"depth":1.22}],"sfx":"shock"}]},null,2);update()}
 story.oninput=()=>{imported=null;update()}
 font.onchange=$('style').onchange=$('fx').onchange=update
 seek.oninput=()=>{try{frame(+seek.value)}catch(e){say(e.message)}}

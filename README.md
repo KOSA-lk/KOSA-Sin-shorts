@@ -4,12 +4,22 @@
 
 සිංහල පිටපතක් සහ හඬ පටයක් ඇසුරෙන් 9:16 cartoon video එකක් සහ Unicode SRT ගොනුවක් සාදන්න. සාමාන්‍ය browser එකක Studio විවෘත කිරීමට වෙනත් software එකක් අවශ්‍ය නැහැ.
 
-## Studio 3 · Cinematic & Voice Sync
+## Studio 4 · Story director
+
+AI chat එකකට මේ repo එක භාවිත කරන්න කිව්වම [CHAT.md](CHAT.md) සහ [ART.md](ART.md) කියවලා අලුත් script එකට අවශ්‍ය characters, costumes, locations, props සහ keyframes වෙනම design කරන්න. Script සහ audio එක පමණක් ඉල්ලන්න. කලින් කතාවේ cast එක නැවත භාවිත කරන්න එපා.
+
+**AI + Studio** · Chat එකෙන් ලැබෙන custom plan.json එක Open plan හරහා දාලා ඒකට අදාළ හඬ තෝරන්න. Audio එක analyze කරලා scene cuts, caption timing සහ action cues ගළපනවා. අලුත් චරිතයක් සහ මුහුදු පතුලේ animation එකක් බලන්න Sea demo ඔබන්න. [උදාහරණ JSON එක](reef.json) ද බලන්න.
+
+**Studio එක පමණක්** · Script සහ voice file එකෙන් auto draft එකක් හැදෙනවා. මේක local drawing rules, වචන සහ audio pauses භාවිත කරන නිසා අලුත් සෑම චරිතයක්ම හඳුනාගන්න බැහැ. ඔබටම විශේෂිත design එකක් සඳහා AI chat එකෙන් custom layers සහිත plan එකක් ලබාගන්න. Voice map file එකෙන් timing, pauses සහ speech match count බලන්න. No API key or remote rendering service is built in.
+
+**Local execution** · node chat.cjs SCRIPT_OR_JSON AUDIO NEW_FOLDER --plan-only creates a timed plan, voice map and SRT. Omit --plan-only to render. See [audio options](CHAT.md#local-audio-options). Python-only chats can run voice.py on PCM WAV without packages. Speech recognition needs a compatible local multilingual model. Unmatched timings are estimates.
+
+## Cinematic & Voice Sync
 
 ChatGPT, Claude හෝ Gemini chat එකට මේ prompt එක දෙන්න.
 
 > https://github.com/KOSA-lk/KOSA-Sin-shorts  
-> CHAT.md අනුව අලුත් cinematic short එකක් හදමු. Sinhala + English mix එකෙන් reply කරන්න. Script එකයි voice file එකයි ඉල්ලන්න. මගේ voice එක අහලා scene cuts, action cues සහ reactions time කරන්න. MP4 බැරි නම් Studio 3 plan.json දෙන්න.
+> CHAT.md සහ ART.md අනුව අලුත් short එකටම characters, backgrounds සහ animation keyframes අලුතින් design කරලා custom plan එක automatically හදන්න. Sinhala + English mix එකෙන් reply කරන්න. Script එකයි voice file එකයි ඉල්ලන්න. මගේ voice එක අහලා scene cuts, action cues සහ reactions time කරන්න. MP4 බැරි නම් Studio 4 plan.json දෙන්න.
 
 **අලුත් video එකකට** New video ඔබලා අලුත් script හෝ Open plan එකෙන් JSON එක දාන්න. Voice recording තෝරලා Cinematic mode එකෙන් Preview බලන්න. Chat එකේම ඉන්නවා නම් “New video එකක් හදමු. කලින් style එක තියාගෙන අලුත් script එකයි voice එකයි ඉල්ලන්න” කියන්න.
 
@@ -17,7 +27,7 @@ ChatGPT, Claude හෝ Gemini chat එකට මේ prompt එක දෙන්�
 
 **ඒ video එකම ආයෙත් හදන්න** Export කරලා video, SRT සහ Save plan ගොනුව download කරන්න. Original audio වෙනම තබන්න. පසුව Open plan දාලා ඒ audio එකම තෝරන්න. JSON එකේ හඬ ගබඩා වෙන්නේ නැහැ. Input වෙනස් කරන්න කලින් downloads save කරන්න. අලුත් narration එකකට පරණ times යොදා නොගන්න.
 
-The calibrated holiday sequence is recognized from the matching full Sinhala script in plain text. It uses 35 staged shots. Different stories use the general director with seven camera options, timed gestures, reaction poses and optional action sounds. For fully custom scenery and choreography use the agent workflow. The Studio camera menu controls general shots. Staged takes have their own camera paths.
+The calibrated holiday sequence is recognized from the matching full Sinhala script in plain text. It uses 35 staged shots. New stories can use original vector rigs with nested parts, layered scenery and camera keyframes. The Studio camera menu controls general shots. Staged takes have their own camera paths.
 
 ## Start in ChatGPT, Claude or Gemini
 
@@ -37,7 +47,7 @@ Link එක කියවන්න බැරි chat එකකට Studio එක�
 3. Preview බලන්න. අවශ්‍ය නම් දර්ශන සහ at කාල සලකුණු සකස් කරන්න.
 4. **Video හදන්න** ඔබා tab එක විවෘතව තබන්න. අවසානයේ video සහ SRT බාගන්න.
 
-Studio uses a library of illustrated characters and actions. Plain scripts use keyword matching. A chat-authored plan gives better control. Without explicit shot times the editor estimates timing from the audio envelope and text length. Caption times within each shot are approximate. It uses browser recording at 1080×1920 targeting 30 fps. Actual frame rate depends on device speed. MP4 is preferred with WebM fallback. Check the result before sharing. Studio processes inputs locally. Files you separately send to a chat are subject to that service's policies.
+Studio supports custom layered art, automatic drafts and legacy projects. Plain scripts use keyword matching. A chat-authored plan gives better control. Without explicit shot times the editor estimates timing from the audio envelope and text length. Caption times within each shot are approximate. It uses browser recording at 1080×1920 targeting 30 fps. Actual frame rate depends on device speed. MP4 is preferred with WebM fallback. Check the result before sharing. Studio processes inputs locally. Files you separately send to a chat are subject to that service's policies.
 
 ## Files and permissions
 
