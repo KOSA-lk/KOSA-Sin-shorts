@@ -4,7 +4,12 @@
 
 සිංහල පිටපතක් සහ හඬ පටයක් ඇසුරෙන් 9:16 cartoon video එකක් සහ Unicode SRT ගොනුවක් සාදන්න. සාමාන්‍ය browser එකක Studio විවෘත කිරීමට වෙනත් software එකක් අවශ්‍ය නැහැ.
 
-## Studio 4 · Story director
+## Studio 5 · KOSA cinematic style
+
+Claude, ChatGPT හෝ Gemini එකෙන් කතාවකට plan එක හදද්දී [CHAT.md](CHAT.md) සහ [ART.md](ART.md) අනුව built-in KOSA character rigs, Samantha captions, SL-Madhura details සහ Cinematic camera භාවිත කරන්න. Studio එකේ **KOSA demo** එකෙන් [සරුංගල් කතාව](kite.json) බලන්න. Chat එකේ render කරන්න බැරි නම් plan.json එක **Open plan** හරහා දාලා ඒ කතාවේ recording එක තෝරන්න. කලින් editor එකක් download කළා නම් අලුත් index.html එක ගන්න.
+
+**Studio 5 renderer required.** Read CHAT.md and ART.md before authoring. Use the built-in human rig nodes and official renderer. Keep characters in the same visual style across stories. Create story-specific sets, clothes, accessories and action. Never recreate this editor in another framework.
+
 
 AI chat එකකට මේ repo එක භාවිත කරන්න කිව්වම [CHAT.md](CHAT.md) සහ [ART.md](ART.md) කියවලා අලුත් script එකට අවශ්‍ය characters, costumes, locations, props සහ keyframes වෙනම design කරන්න. Script සහ audio එක පමණක් ඉල්ලන්න. කලින් කතාවේ cast එක නැවත භාවිත කරන්න එපා.
 
@@ -19,7 +24,7 @@ AI chat එකකට මේ repo එක භාවිත කරන්න කි�
 ChatGPT, Claude හෝ Gemini chat එකට මේ prompt එක දෙන්න.
 
 > https://github.com/KOSA-lk/KOSA-Sin-shorts  
-> CHAT.md සහ ART.md අනුව අලුත් short එකටම characters, backgrounds සහ animation keyframes අලුතින් design කරලා custom plan එක automatically හදන්න. Sinhala + English mix එකෙන් reply කරන්න. Script එකයි voice file එකයි ඉල්ලන්න. මගේ voice එක අහලා scene cuts, action cues සහ reactions time කරන්න. MP4 බැරි නම් Studio 4 plan.json දෙන්න.
+> Studio 5 official renderer, KOSA rig nodes, Samantha captions සහ SL-Madhura details භාවිත කරන්න. වෙනම HTML එකක් හදන්න එපා. CHAT.md සහ ART.md අනුව අලුත් short එකටම characters, backgrounds සහ animation keyframes අලුතින් design කරලා custom plan එක automatically හදන්න. Sinhala + English mix එකෙන් reply කරන්න. Script එකයි voice file එකයි ඉල්ලන්න. මගේ voice එක අහලා scene cuts, action cues සහ reactions time කරන්න. MP4 බැරි නම් Studio 5 plan.json දෙන්න.
 
 **අලුත් video එකකට** New video ඔබලා අලුත් script හෝ Open plan එකෙන් JSON එක දාන්න. Voice recording තෝරලා Cinematic mode එකෙන් Preview බලන්න. Chat එකේම ඉන්නවා නම් “New video එකක් හදමු. කලින් style එක තියාගෙන අලුත් script එකයි voice එකයි ඉල්ලන්න” කියන්න.
 
