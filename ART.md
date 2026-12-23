@@ -1,24 +1,39 @@
-# Original artwork for Studio 5
+# Original artwork for Studio 6
 
 Use this contract to draw any new subject, including ones absent from the default cast. The AI reading the script is the artist and director. Design an original style sheet for the current story before writing the plan. Never ask the user to choose from a fixed menu. Write valid UTF-8 JSON. No executable code, network URLs, raw HTML or external assets in a project.
 
-## KOSA Studio 5 • default for Claude, ChatGPT, Gemini and local agents
+## Studio 6 character design
 
-Preserve KOSA's illustrated look on every new short. Use the repository's **current index.html** with embedded Samantha and SL-Madhura, either through Studio, chat.cjs or pack.py. A custom HTML recreation, system Sinhala fonts or a separate renderer will lose the style. Use a different style only on explicit request. If execution or access is limited, deliver Studio 5 plan.json and the [editor link](https://kosa-lk.github.io/KOSA-Sin-shorts/). Ask for CHAT.md and ART.md if inaccessible. Do not claim a render or audio analysis you could not perform.
+Use the built-in **stick** rig for people in new stories. White round faces, fine dark curved limbs, tiny hands and feet, simple shaded capsule bodies and graphic expressions define the style. Choose hair, build, clothing and colors for each role and age. No caps, bandanas, eye patches, pirate styling or nautical scenery by default. Include headwear only if the story calls for it. Keep the same identity across shots. Change wardrobe for a story reason with a shot override. No prior clip is required.
 
-Read ART.md and [kite.json](kite.json) first. Start with {"font":"Samantha","style":"cinema","assets":{},"shots":[]}. For every human put a built-in rig node in layers. Give each new role a consistent coat, silhouette accessories and hair highlights. Keep the shared eyes, outlines, hands and proportions. Draw new animals and objects with matching dark outlines, highlights and dimensional shading. Use original story settings with far, mid and foreground depth, motivated light, ground contact, atmosphere and a moving camera. Vary framing with action. Reserve y 850–990 for captions. Never bake captions into artwork.
+Define every person once under the root cast key. In each shot's layers reference that person with who. Example below. Use [kite.json](kite.json) as a working structural example. Author original scenery and props.
+
+~~~json
+{"cast":{"nilu":{"body":"short","hair":"bob","hairColor":"#813e2b","outfit":"school","coat":"#fffdf2"}},"shots":[{"text":"නිලූ පුදුම වුණා!","cue":"පුදුම","layers":[{"set":"street","depth":0.35},{"who":"nilu","x":350,"y":490,"beforeMood":"happy","mood":"wow","pose":"shock"}]}]}
+~~~
+
+- body options with head center to ground in art units at scale 1 are short 310, regular 405, tall 485, round 378, broad 437 and slim 415. For shared ground align each y to ground minus scale times height. Head radius is 106, allow 155 above it for hair.
+- hair options are sweep, spike, curl, shag, bob, bun, tuft, grey and bald. hairColor is a CSS color. Optional glasses and moustache are booleans.
+- outfit options are plain, stripes, apron, sari, school, uniform, sport and jacket. coat and trim are CSS colors. Use parts for new costume details and props. To change only clothes use a layer such as {"who":"nilu","outfit":"sport","coat":"#138085","x":330,"y":490}.
+- Facial choices include happy, joy, laugh, wow, mad, sad, stern, nervous, dizzy and dead. Poses include walk, wave, stop, shrug, shock, ask, point, search, self, hips and drive. Set beforePose and beforeMood for anticipation. look ranges from -1 to 1 and tilt is degrees. talk true drives the mouth with audio level. Use it only for an on-screen speaker. Older explicit Studio 5 rigs remain supported in saved plans.
+
+## KOSA Studio 6 • default for Claude, ChatGPT, Gemini and local agents
+
+Preserve KOSA's illustrated look on every new short. Use the repository's **current index.html** with embedded Samantha and SL-Madhura, either through Studio, chat.cjs or pack.py. A custom HTML recreation, system Sinhala fonts or a separate renderer will lose the style. Use a different style only on explicit request. If execution or access is limited, deliver Studio 6 plan.json and the [editor link](https://kosa-lk.github.io/KOSA-Sin-shorts/). Ask for CHAT.md and ART.md if inaccessible. Do not claim a render or audio analysis you could not perform.
+
+Read ART.md and [kite.json](kite.json) first. Start with {"font":"Samantha","style":"cinema","cast":{},"assets":{},"shots":[]}. Use cast and who for the shared stick character model. Draw new animals and objects with matching dark outlines, highlights and dimensional shading. Use original story settings with far, mid and foreground depth, motivated light, ground contact, atmosphere and a moving camera. Vary framing with action. Reserve y 850–990 for captions. Never bake captions into artwork.
 
 Keep the original recording at 1×. Match text to speech in order. For each shot use an exact spoken cue word, sync hit on moving objects and camera, and beforePose / pose and beforeMood / mood on the reacting rig. Set talk true only for the on-screen speaker, never for a silent listener. Check anticipation, impact, pause and follow-through. Set absolute seconds only from verified timing. Without reliable timing omit at and hit for Studio audio fitting. Check every shot and the final syllable before delivery.
 
 ## Built-in layers
 
-* {"rig":"kid","x":285,"y":465,"s":1,"look":1,"beforePose":"walk","pose":"shock","beforeMood":"happy","mood":"wow","coat":"#14b9b4","talk":false} draws the KOSA character at head center. Feet are 385 units lower and hat up to 200 higher. Values for rig are kid, adult, officer, driver, santa. Use santa only for Santa. Hair highlight accepts hair as CSS color. Keep identity consistent. Attach accessories via parts relative to the same origin. Look ranges from -1 to 1. Tilt is degrees. Moods include happy, joy, sad, wow, mad and dead. Poses include walk, wave, stop, shrug, shock, ask, point, search, self and drive. The transition uses the shot impact automatically. Shadow and react default to true. Set either false to disable. Do not scale a whole character with voice.
+* Use who to reference cast members, or rig set to "stick" for inline models.
 * {"set":"street","depth":0.35} supplies a night street. Other values are night (sky), roof and workshop (Christmas only). For other locations author layered environments using shapes. Depth applies on top-level layers. Use view.sync set to "hit" for a camera move whose middle key lands at the action.
 * {"label":"හරි!","x":355,"y":260,"size":51,"width":260} draws SL-Madhura detail text with an outline. Use a short label for a prop only. Studio produces Samantha captions separately.
 
 ## Scene graph
 
-The root is {"assets":{...},"shots":[...]}. The example [reef.json](reef.json) is a complete animation with a new creature, helmet, articulated arms, bubbles, pearl and ocean floor. Learn the representation from it. Design different assets, scenery and events for the actual request.
+The root is {"cast":{...},"assets":{...},"shots":[...]}. The example [reef.json](reef.json) is a complete animation with a new creature, helmet, articulated arms, bubbles, pearl and ocean floor. Learn the representation from it. Design different assets, scenery and events for the actual request.
 
 * Use 720 by 1280 art coordinates, origin top left. Output is 1080 by 1920. Keep faces in the central 580 by 720 area, with a caption band around y 925. Allow room for camera motion. Keep x 70–645 for essential action.
 * Each asset is a named array of drawing nodes in back-to-front order. Build separate named locations, actors, foregrounds and props. Reuse the same base model in a story. For performance changes reuse the character's parts in another pose group. Avoid cyclic references. Use fewer than 3500 expanded nodes per shot and 15 nesting levels.

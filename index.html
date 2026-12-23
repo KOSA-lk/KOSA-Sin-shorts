@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 0,#26294a,#0c0e1b 65%);color:#fff9ed;font:16px/1.6 system-ui,sans-serif;min-height:100vh}main{max-width:1060px;margin:auto;padding:24px}header,section,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:24px}strong{font-weight:950;font-size:23px;letter-spacing:-1px}strong b{color:#ffcf52}small,footer{color:#bbc0db;font-size:13px}section{align-items:start;gap:40px}article{flex:1;min-width:280px}aside{width:min(344px,100%);margin:auto}canvas{width:100%;display:block;border-radius:22px;box-shadow:0 22px 80px #02010a77}h1{font-size:clamp(25px,3vw,37px);margin:0 0 8px}label{display:block;font-weight:700;margin-top:18px}textarea,input,button,select,a{font:inherit;color:inherit;border:1px solid #434665;border-radius:12px;background:#181b31;padding:10px 14px}textarea,input{width:100%;margin-top:7px;margin-bottom:7px}button,a{cursor:pointer;text-decoration:none;font-weight:700}button:hover,a:hover{border-color:#ffcf52}button:disabled{opacity:.45}button.primary,a.primary{background:#ffcf52;color:#181525;border-color:#ffcf52}textarea{resize:vertical;line-height:1.7}input[type=range]{accent-color:#ffcf52;padding:0}input::file-selector-button{background:#34395d;color:white;border:0;border-radius:7px;padding:8px 14px}#status{min-height:42px;color:#ffdb84;font-size:14px;margin:12px 0}.row{gap:8px}select{max-width:100%}footer{margin:18px 0}summary{cursor:pointer;color:#9de9de}details{margin:12px 0}#links{margin:14px 0}#links:empty{display:none}a[hidden]{display:none}
 </style>
-<main><header><strong><b>✦ KOSA</b> Sin Shorts</strong><small>STUDIO 5　 /　 9:16　 ·　 1080p</small></header>
+<main><header><strong><b>✦ KOSA</b> Sin Shorts</strong><small>STUDIO 6　 /　 9:16　 ·　 1080p</small></header>
 <section><article><h1>ඔබේ කතාවට පණ දෙන්න</h1>
 <small>පිටපත හෝ AI chat එකෙන් ලැබුණු JSON සැලසුම ඇතුළත් කරන්න. හඬ පටය ඔබේ browser එක තුළම භාවිත වෙනවා.</small>
 <label for="story">01　පිටපත / Scene plan</label>
@@ -20,7 +20,7 @@
 <div class="row"><button id="cut">Set start</button><button id="hit">Set action</button><button id="useSub" onclick="document.getElementById('subFile').click()">Import SRT</button><button id="noSub">Clear SRT</button><input type="file" hidden accept=".srt" id="subFile"></div>
 <small>Save plan එකෙන් timing, captions සහ scenes තියාගන්න. Voice file එක වෙනම තබන්න.</small></details>
 <details><summary>ChatGPT · Claude · Gemini</summary><small>AI chat එකට මේ උපදෙස් සහ ඔබේ පිටපත දෙන්න. ලැබෙන JSON එක ඉහළ කොටුවට paste කරන්න. සාමාන්‍ය පිටපතකදී ස්වයංක්‍රීයව දර්ශන තෝරාගනී.</small><textarea id="prompt" rows="4" readonly>https://github.com/KOSA-lk/KOSA-Sin-shorts
-Use the official Studio 5 index.html renderer only. Use built-in rig nodes for every human, Samantha captions, SL-Madhura details, cinematic layered sets and audio-synced reactions. Do not reimplement in another HTML or video engine. Read CHAT.md and ART.md. Reply in Sinhala mixed with familiar English editing words. Ask for only my missing script and audio together. Analyze actual narration first. Automatically direct a new custom scene plan. Invent and draw the cast, costumes, sets, props and motion from my story with original vector assets, layers and keyframes. Use real cue times if available, otherwise mark estimates. Do not ask me for a storyboard. Return a rendered video, SRT and reusable plan.json if possible, otherwise give the Studio 5 project. Keep inputs private.
+Use the official Studio 6 index.html renderer only. Define each human once in cast with body, hair, hairColor, outfit and coat. Reference by who in every layer. Use the Studio 6 stick rig with white circular heads, thin limbs and no hats by default. Read kite.json, Samantha captions, SL-Madhura details, cinematic layered sets and audio-synced reactions. Do not reimplement in another HTML or video engine. Read CHAT.md and ART.md. Reply in Sinhala mixed with familiar English editing words. Ask for only my missing script and audio together. Analyze actual narration first. Automatically direct a new custom scene plan. Invent and draw the cast, costumes, sets, props and motion from my story with original vector assets, layers and keyframes. Use real cue times if available, otherwise mark estimates. Do not ask me for a storyboard. Return a rendered video, SRT and reusable plan.json if possible, otherwise give the Studio 6 project. Keep inputs private.
 If you cannot read the repo ask for ART.md. Never substitute a previous story or generic pose list.
 </textarea><button id="copy">Copy prompt</button></details>
 <div id="status" role="status">පළමුව පිටපත සහ හඬ පටය එකතු කරන්න.</div>
@@ -453,6 +453,88 @@ if(i===33){person(325,478,1,'s','sad',1,'self',false,-.14);at(436,629,1,()=>{rec
 else{tuk(193+u*177,604+7*S(t*15),1.07);for(let j=0;j<5;j++)oval((t*436+j*41)%207-71,754+31*S(j+t*5),31+j*6,16,'#fdf1eb44')}
 }
 }
+function stick(n,delta,level){
+ const hit=delta>=0,pose=(hit?n.pose:n.beforePose||(['walk','drive'].includes(n.pose)?n.pose:''))||'',m=(hit?n.mood:n.beforeMood)||'happy'
+ const [w,b,h]=bodySizes[n.body]||bodySizes.regular
+ const look=max(-1,min(1,Number(n.look)||0)),step=pose==='walk'?S(t*11):0
+ const pop=n.react===false?0:S(PI*cl((delta+.05)/.34)),bob=3*S(4*t)-9*pop-A(step)*8
+ const hair=n.hair||'sweep',color=n.hairColor||(hair==='grey'?'#9c9bab':'#322436')
+ const trim=n.trim||'#fff9ed',coat=n.coat||'#099e99',out=n.outfit||'plain'
+ if(n.shadow!==false)shade(0,h,w+54)
+ for(const j of [-1,1]){
+ const x=j*w*.41,y=h-5-max(0,j*C(t*11))*A(step)*29,end=x+j*step*47
+ line('M'+x+' '+(b-16+bob)+' Q'+(x*1.4+j*step*30)+' '+((h+b)*.5)+' '+end+' '+y+' h'+j*21,9)
+ }
+ at(0,bob,1,()=>{
+ const torso=new Path2D('M0 66 C'+w+' 66 '+w+' '+(b*.66)+' '+w+' '+(b-51)+' Q'+w+' '+b+' 0 '+b+' Q'+(-w)+' '+b+' '+(-w)+' '+(b-51)+' C'+(-w)+' '+(b*.66)+' '+(-w)+' 66 0 66Z')
+ g.save();g.clip(torso);rect(-w,56,2*w,b,coat)
+ if(out==='stripes')for(let y=126;y<b;y+=60)rect(-w,y,2*w,29,trim)
+ if(out==='sari')path('M'+w+' 95L'+(-w)+' '+(b-75)+'v49L'+w+' 136Z',trim,4)
+ if(out==='apron'){rect(-w*.58,143,w*1.16,b,trim,15,4);for(let j of [-1,1])rect(j*27-6,95,12,56,trim);rect(-29,192,58,34,coat,11,4)}
+ if(out==='uniform'||out==='school'){rect(-w,b-51,w*2,59,n.trim||'#283569');path('M-45 85L0 136L45 85',trim,4);path('M0 118L-10 166L0 182L10 166Z',ink);rect(21,150,30,24,trim,4,3)}
+ if(out==='sport'){rect(-w,117,w*2,12,trim);star(0,175,26,trim)}
+ if(out==='jacket'){rect(-23,80,46,b,trim);for(let j of [-1,1])at(0,0,1,()=>path('M18 91L54 126L33 138L49 156L18 215Z',coat,4),0,j)}
+ const light=g.createLinearGradient(-w,0,w,0)
+ ;['#10062350','#fff8ed32','#ffffff00','#10042413','#11012870'].forEach((v,j)=>light.addColorStop(j/4,v))
+ rect(-w,60,2*w,b,light);oval(0,b+6,w,20,'#16092332');g.restore();paint(torso,null,6)
+ for(let j of [-1,1]){
+ let x=w+33,y=b-24,el=w+61,ey=178
+ if(pose==='walk'){x=w+26-58*step*j;y=b-35;el=w+35-j*step*23}
+ if(pose==='wave'&&j===1||pose==='stop'&&j===-1){x=w+88+14*S(t*12);y=-9;el=w+72;ey=91}
+ if(pose==='shock'||pose==='shrug'||pose==='ask'&&j===1){x=w+90;y=pose==='shock'?-51:78+6*S(9*t);el=w+76;ey=136}
+ if(pose==='search'&&j===1){x=84;y=-27;el=w+131;ey=62}
+ if(pose==='point'&&j===-1){x=w+133;y=94;el=w+73;ey=127}
+ if(pose==='hips'){x=w-3;y=b-56;el=w+132;ey=147}
+ if(pose==='self'&&j===1||pose==='drive'){x=pose==='self'?18:w+51;y=157;el=w+96;ey=217}
+ line('M'+j*w*.61+' 119Q'+j*el+' '+ey+' '+j*x+' '+y,9);oval(j*x,y,9,10,ink)
+ }
+ at(0,0,1,()=>{
+ if(hair==='bun')oval(-74,-90,46,43,color,6)
+ if(hair==='bob'||hair==='shag')path('M-99 -43Q-122 34 -119 63L-98 53L-101 75Q0 108 102 74L95 49L119 62Q123 -57 73 -86Z',color,5)
+ oval(0,0,106,106,grad(-106,104,'#fffaff','#ffffff','#fffdfd','#e9ddec'),7)
+ if(hair==='tuft'||hair==='grey'||hair==='bald'){
+ if(hair==='tuft')line('M-18 -105Q-33 -135 -60 -132M-6 -106Q-7 -143 -31 -153M10 -104Q34 -129 20 -151',8)
+ if(hair==='grey')for(const j of [-1,1])at(0,0,1,()=>{line('M88 -40Q116 -73 140 -56M96 -27Q125 -47 145 -23M99 -15Q131 -23 137 -3',10);line('M88 -40Q116 -73 140 -56M96 -27Q125 -47 145 -23M99 -15Q131 -23 137 -3',5,color)},0,j)
+ }else{
+ path('M-101 0Q-135 -103 -13 -119Q105 -131 105 -6Q78 -64 36 -74Q-40 -35 -101 0',color,6)
+ if(hair==='curl'){
+ path('M-103 23Q-135 8 -115 -35Q-151 -61 -112 -79Q-114 -119 -73 -111Q-40 -154 -13 -124Q14 -147 47 -120Q97 -132 101 -92Q133 -79 112 -56Q138 -30 105 15Q109 -28 78 -34Q55 -20 36 -58Q-1 -103 -17 -60Q11 -23 -24 -20Q-45 -20 -42 -40Q-62 -22 -77 -39Q-108 -22 -103 23',color,6)
+ line('M-108 -45Q-102 -84 -56 -67Q-57 -104 -24 -103M-29 -36Q-69 -84 5 -101Q73 -113 85 -59M22 -100Q12 -133 39 -142M54 -86Q90 -102 109 -73',5,ink)
+ line('M-93 -81Q-78 -93 -68 -85M-28 -81Q-6 -98 18 -92M51 -97Q66 -84 67 -69',6,'#ffffff36')
+ }else if(hair==='shag'){
+ path('M-104 46Q-98 13 -138 20Q-118 8 -117 -24Q-126 -20 -141 -40Q-107 -35 -106 -80Q-91 -127 -44 -112Q4 -158 65 -114Q110 -107 113 -66Q116 -33 140 -41Q125 -21 114 -22Q140 3 128 32Q111 15 99 43Q100 3 67 -35L67 -16Q30 -40 16 -74Q11 -38 27 -18Q-1 -15 -24 -54Q-49 -23 -44 -6Q-74 -19 -60 -53Q-97 -42 -104 46',color,5)
+ line('M-108 -20Q-96 -94 -27 -98M-62 -57Q-58 -92 6 -112M28 -115Q74 -100 91 -53M11 -101Q-24 -70 3 -43',5,ink)
+ line('M-82 -68Q-67 -87 -55 -86M-39 -84L-24 -94M20 -91Q29 -65 43 -56M70 -91L86 -69',6,'#ffffff44')
+ }else if(hair==='spike'){
+ path('M-99 -10Q-123 -44 -146 -59Q-116 -56 -109 -69Q-132 -77 -137 -110Q-97 -75 -67 -101Q-107 -100 -108 -139Q-90 -109 -25 -126Q13 -141 25 -164Q35 -143 18 -123Q54 -127 70 -154Q80 -132 72 -112L109 -125L96 -90Q126 -96 127 -111Q130 -75 106 -60L107 -4Q81 -73 48 -68Q-19 -21 -97 -40Z',color,6)
+ line('M-111 -87Q-21 -50 52 -107M-79 -109Q-30 -94 10 -122M81 -86L108 -72',6,'#ffffff26')
+ }else if(hair==='sweep'){
+ path('M-98 -27Q-137 -60 -128 -91Q-111 -75 -88 -77L-106 -112Q-78 -94 -15 -126Q70 -166 89 -79Q54 -99 21 -73Q-26 -32 -98 -27Z',color,6)
+ line('M-93 -67Q-37 -51 25 -108M-56 -89Q10 -118 35 -117',6,'#ffffff38')
+ }else line('M-83 -49Q-46 -66 3 -95',7,'#ffffff39')
+ }
+ const blink=A(S(t*1.7+(n.phase||0)))<.052
+ for(let j of [-1,1]){
+ const x=look*9+j*32
+ if(blink||m==='laugh')line('M'+(x-13)+' 7q13 -20 26 0',6)
+ else if(m==='dizzy')at(x,0,1,()=>line('M0 0Q8 -6 8 3C8 14 -11 15 -13 1C-14 -18 16 -23 20 -1Q23 13 12 19',4))
+ else if(m==='dead')at(x,0,1,()=>line('M-11 -11L11 11M11 -11L-11 11',5))
+ else{if(['wow','joy','nervous'].includes(m))oval(x,1,24,25,'white',5)
+ oval(x+look*5,2,8,m==='happy'||m==='mad'?13:9,ink)
+ if(['mad','sad','stern'].includes(m))at(x,-14,1,()=>line('M-15 0H15',6),j*(m==='mad'?-.48:m==='sad'?.5:0))}
+ if(n.glasses)oval(j*37,3,36,35,null,5)
+ }
+ if(n.glasses)line('M-5 0H5',5)
+ if(n.moustache)path('M0 31Q-18 16 -48 47Q-18 47 0 37Q18 47 48 47Q18 16 0 31',color,4)
+ at(look*8,n.moustache?63:46,1,()=>{
+ if(n.talk&&level>.05||['joy','laugh','wow'].includes(m)){let r=n.talk&&level>.05?4+19*level:m==='wow'?13:20;oval(0,0,m==='wow'?12:19,r,ink);if(r>14)oval(1,r*.54,10,5,'#ff7885')}
+ else if(m==='nervous'){rect(-18,-11,36,22,'white',7,4);line('M-16 0H16M-6 -10V10M6 -10V10',3)}
+ else line('M-17 0Q0 '+(['sad','mad','stern'].includes(m)?-16:m==='happy'?18:2)+' 17 0',5)
+ })
+ },(n.tilt||0)*PI/180+.022*S(t*4)+pop*.075)
+ })
+}
+
 let wardrobe=null
 window.kosaLayer=(n,time,local,delta,level,p)=>{
  t=time;u=local;lip[Math.round(t*30)]=level
@@ -465,6 +547,7 @@ window.kosaLayer=(n,time,local,delta,level,p)=>{
    default:throw Error('Unknown KOSA set '+n.set)
   }
  }
+ if(n.rig==='stick')return stick(n,delta,level)
  if(n.rig){
  const type=({kid:'k',adult:'a',santa:'s',officer:'p',driver:'d'})[n.rig]
  if(typeof type!=='string')throw Error('Unknown KOSA rig '+n.rig)
@@ -517,7 +600,8 @@ return (time,s,progress,level)=>{
 }
 }
 // Portable scene graph. Only geometry and numeric animation data are interpreted.
-let library4={},projectMode='',timingReport={},activeWords=[],lastBuffer
+const bodySizes={regular:[74,267,405],short:[68,225,310],tall:[58,283,485],round:[110,282,378],broad:[101,278,437],slim:[52,264,415]}
+let cast6={},library4={},projectMode='',timingReport={},activeWords=[],lastBuffer
 const bounded=(x,a=0,b=1)=>Math.min(b,Math.max(a,x))
 function storyFrame(g,shot,time,level){
  const f=bounded((time-shot.at)/(shot.end-shot.at)),pivot=bounded((shot.impact-shot.at)/(shot.end-shot.at),.001,.999)
@@ -537,7 +621,11 @@ function storyFrame(g,shot,time,level){
  let budget=3500
  function draw(nodes,depth=0){
  if(!Array.isArray(nodes)||depth>15)throw Error('Check layers / asset nesting')
- for(const n of nodes){
+ for(let n of nodes){
+ if(n.who){
+ if(!Object.hasOwn(cast6,n.who))throw Error('Unknown cast member '+n.who)
+ n={rig:'stick',...cast6[n.who],...n}
+ }
  if(--budget<0)throw Error('Scene too complex or recursive')
  let p=n.sync==='hit'?phase:f
  if(n.window){const [a,b]=n.window;if(p<a||p>b)continue;p=(p-a)/Math.max(.001,b-a)}
@@ -607,7 +695,7 @@ function storyDraft(raw){
  const path=(d,fill,line=0)=>({d,fill,line})
  const use=(name,x=0,y=0,s=1)=>({use:name,x,y,s})
  const ink='#211d39',cream='#fff2d3',hue=seed%360,outfit='hsl('+hue+' 72% 49%)',accent='hsl('+((hue+145)%360)+' 89% 62%)'
- const book={},kind=[['santa',/නත්තල් සීයා|santa/i],['fox',/නරි|නරිය|හිවල|\bfox\b/i],['rabbit',/හාව|හාවා|හාවි|rabbit|bunny/i],['cat',/පූස|බළල|බළා|cat\b|kitten/i],['bird',/කුරුල්ල|කුරුලු|ගිරව|bird|parrot/i],['bear',/වලහ|වලස|bear/i],['robot',/රොබෝ|robot/i],['dog',/බල්ල|බලු|puppy|dog\b/i],['child',/ළම|පුංචි|පොඩි|දරුව|girl|boy|child/i]]
+ const book={},kind=[['grandpa',/(?<!නත්තල් )සීයා|grandpa|grandfather/i],['grandma',/ආච්චි|grandma/i],['cook',/සූපවේදි|සූපවේදී|කෝකිය|chef|cook\b/i],['teacher',/ගුරුතුමිය|teacher|ටීචර්/i],['student',/සිසුව|පාසල් ළම|student/i],['athlete',/ක්‍රීඩක|athlete|player/i],['girl',/දැරිය|කෙල්ල|girl/i],['boy',/කොල්ල|පිරිමි ළම|boy/i],['santa',/නත්තල් සීයා|santa/i],['fox',/නරි|නරිය|හිවල|\bfox\b/i],['rabbit',/හාව|හාවා|හාවි|rabbit|bunny/i],['cat',/පූස|බළල|බළා|cat\b|kitten/i],['bird',/කුරුල්ල|කුරුලු|ගිරව|bird|parrot/i],['bear',/වලහ|වලස|bear/i],['robot',/රොබෝ|robot/i],['dog',/බල්ල|බලු|puppy|dog\b/i],['child',/ළම|පුංචි|පොඩි|දරුව|girl|boy|child/i]]
  function cast(id){
  if(book[id])return
  const bot=id==='robot',human=['child','traveler'].includes(id),bird=id==='bird',ears=id==='rabbit'?104:id==='bear'?37:62
@@ -680,7 +768,8 @@ function storyDraft(raw){
  if(/night|රෑ|රාත්‍රි|රාත්‍රී/i.test(text))dark=true
  const explicit=find(props,text);object=explicit||object
  const bg=set(place,dark||place==='space')
- const rig=({child:'kid',traveler:'adult',santa:'santa'})[actor];if(!rig)cast(actor)
+ const profile=({grandpa:['slim','grey','jacket','#5a94cf'],grandma:['short','bun','sari','#ab477d'],cook:['round','curl','apron','#e64b34'],teacher:['regular','bun','sari','#9545bc'],student:['regular','sweep','school','#faf4e6'],athlete:['tall','spike','sport','#0daca9'],girl:['short','bob','plain','#eb8c31'],boy:['short','shag','plain','#14afa6'],child:['short','tuft','plain',outfit],traveler:['regular','sweep','plain',outfit],santa:['round','grey','jacket','#eb2036']})[actor]
+ if(!profile)cast(actor)
  const actions=[['jump',/jump\w*|leap\w*|පැන්න\S*|පනින\S*|පැනලා/i],['run',/walk\w*|runn?\w*|ran\b|දුව\S*|දිව්\S*|ගියා|ඇවිද\S*/i],['drop',/වැටු\S*|fell|fall\w*/i],['fly',/පියාඹ\S*|ඉගිල\S*|fly\w*|flew/i],['look',/spot\w*|saw|look\w*|දැක\S*|දැක්\S*|බැල\S*|පුදුම\S*/i],['wave',/wave\w*|hello|අත වැනු\S*|කිව්\S*|හිනා\S*/i]]
  const pose=find(actions,text)||'idle',cue=actions.find(([a])=>a===pose)?.[1].exec(text)?.[0]||props.find(([a])=>a===explicit)?.[1].exec(text)?.[0]||text.split(/\s+/)[0]
  const thing=explicit&&!find(kind,text)&&['jump','drop','fly'].includes(pose)
@@ -688,9 +777,13 @@ function storyDraft(raw){
  const y=jump?[644,681,362,646,644]:pose==='fly'&&!thing?[644,601,424,375,351]:pose==='drop'&&!thing?[315,420,644,621,644]:[644,651,639,644,644]
  const layers=[{...use(bg),depth:.34},{...oval(0,0,145,24,'#10102e60'),x,y:941,s:jump?[1,1,.56,1,1]:1,sync:'hit'},
  {...use(actor+'_'+(thing?'look':pose)),x,y,s:1.11,loop:[run?3.6:.47,0],bob:run?7:2,sync:'hit',r:jump?[0,7,-6,3,0]:0,depth:1}]
- if(rig){
+ if(profile){
+ const [shape,hair,clothes,tint]=profile
+ if(!cast6[actor])cast6[actor]={body:shape,hair,outfit:clothes,coat:tint,glasses:['teacher','grandma'].includes(actor),moustache:['cook','grandpa','santa'].includes(actor),hairColor:actor==='grandma'?'#9f99ab':actor==='girl'?'#8a3423':undefined}
  const body=layers[2];delete body.use
- Object.assign(body,{rig,coat:rig==='santa'?'#ed293b':outfit,look:object?1:0,talk:true,shadow:false,pose:run?'walk':jump?'shock':look?'search':pose==='wave'?'wave':object?'ask':'shrug',mood:jump||look||pose==='drop'?'wow':'joy',s:1.05,y:y.map(v=>v-107)})
+ const scale=shape==='tall'?.93:1
+ layers[1].y=819
+ Object.assign(body,{who:actor,look:object?1:0,talk:true,shadow:false,pose:run?'walk':jump?'shock':look?'search':pose==='wave'?'wave':object?'ask':'shrug',mood:jump||look||pose==='drop'?'wow':'joy',s:scale,y:y.map(v=>v+175-bodySizes[shape][2]*scale)})
  }
  if(object)layers.push({...use(object),sync:'hit',x:thing?[530,534,510,525,539]:524,y:thing?(pose==='drop'?[186,350,805,736,803]:[563,579,238,319,335]):416,loop:[.48,0],bob:14,swing:9,s:explicit&&!thing?[0,0,1.14,1,1]:1,depth:1.12})
  layers.push({...use(bg+'Front'),depth:1.35})
@@ -826,13 +919,13 @@ function splitScript(str){
 }
 
 function parse(raw){
- library4={};projectMode='Classic'
+ cast6={};library4={};projectMode='Classic'
  const str=raw.trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim()
  if(!str)return storyDraft(sample4)
  if(str.startsWith('[')||str.startsWith('{')){
  const parsed=JSON.parse(str),arr=Array.isArray(parsed)?parsed:parsed.shots
  if(!arr&&typeof parsed.script==='string')return parse(parsed.script)
- library4=parsed.assets||{}
+ cast6=parsed.cast||{};library4=parsed.assets||{}
  if(Array.isArray(arr)&&arr.some(x=>x.layers))projectMode='Custom art'
  
  if(!Array.isArray(arr)||!arr.length||arr.some(s=>!s||typeof s.text!=='string'||!s.text.trim()||(s.prop&&typeof s.prop!=='string')))throw Error('JSON එකේ සෑම දර්ශනයකටම text අවශ්‍යයි.')
@@ -875,7 +968,7 @@ function cutList(){
 }
 function savePlan(){
  const shots=scenes.map(({end,impact,...s})=>({...s,at:s.at,hit:impact}))
- return {assets:library4,analysis:timingReport,shots,cues,duration,style:$('style').value,font:font.value,fx:$('fx').checked}
+ return {cast:cast6,assets:library4,analysis:timingReport,shots,cues,duration,style:$('style').value,font:font.value,fx:$('fx').checked}
 }
 function downloadPlan(){
  const a=document.createElement('a')
@@ -1106,7 +1199,7 @@ $('play').onclick=()=>start(false);$('save').onclick=()=>start(true)
 $('kite').onclick=()=>{
  if(busy||story.value.trim()&&!confirm('KOSA demo එකට මාරු කරන්නද?'))return
  imported=null;$('subFile').value='';font.selectedIndex=0;$('style').value='cinema'
- story.value=JSON.stringify({"font": "Samantha", "style": "cinema", "assets": {"kite": [{"d": "M0 -90L67 -12L0 93L-67 -12Z", "fill": "#fd4960", "line": 6}, {"d": "M0 -90V93L-67 -12Z", "fill": "#ffd34a", "line": 4}, {"d": "M0 92Q48 122 8 169", "line": 5, "stroke": "#fff4cc"}]}, "shots": [{"text": "පුංචි නිමල් පාර දිගේ දිව්වා.", "cue": "දිව්වා", "action": "run", "view": {"sync": "hit", "zoom": [1.03, 1.13, 1.08], "y": [640, 590, 608]}, "layers": [{"set": "street", "depth": 0.35}, {"rig": "kid", "x": [195, 251, 292], "y": 437, "s": 0.96, "look": 1, "pose": "walk", "mood": "happy", "talk": false, "sync": "hit", "r": [0, -5, 0]}, {"use": "kite", "sync": "hit", "x": [388, 445, 485], "y": 560, "s": 0.74, "loop": [0.6, 0], "swing": 10, "bob": 7, "depth": 1}]}, {"text": "එකපාරටම සරුංගලේ ඉගිලුණා!", "cue": "ඉගිලුණා", "action": "release", "view": {"sync": "hit", "zoom": [1.03, 1.13, 1.08], "y": [640, 590, 608]}, "layers": [{"set": "street", "depth": 0.35}, {"rig": "kid", "x": 244, "y": 437, "s": 0.96, "look": 1, "pose": "shock", "mood": "wow", "talk": false, "sync": "hit", "r": [0, -5, 0]}, {"use": "kite", "sync": "hit", "x": [485, 502, 562], "y": [560, 316, 118], "s": [0.74, 0.58, 0.24], "loop": [0.6, 0], "swing": 10, "bob": 7, "depth": 1}]}, {"text": "මගේ සරුංගලේ දැක්කද?", "cue": "දැක්කද", "action": "ask", "view": {"sync": "hit", "zoom": [1.03, 1.13, 1.08], "y": [640, 590, 608]}, "layers": [{"set": "street", "depth": 0.35}, {"rig": "kid", "x": 244, "y": 437, "s": 0.96, "look": 1, "pose": "ask", "mood": "sad", "talk": true, "sync": "hit", "r": [0, -5, 0]}, {"use": "kite", "sync": "hit", "x": 545, "y": 110, "s": 0.24, "loop": [0.6, 0], "swing": 10, "bob": 7, "depth": 0.45}]}, {"text": "අන්න ඒක හඳට ගිහින්!", "cue": "හඳට", "action": "reveal", "view": {"sync": "hit", "zoom": [1.03, 1.13, 1.08], "y": [640, 590, 608]}, "layers": [{"set": "street", "depth": 0.35}, {"rig": "kid", "x": 244, "y": 437, "s": 0.96, "look": 1, "pose": "search", "mood": "joy", "talk": false, "sync": "hit", "r": [0, -5, 0]}, {"use": "kite", "sync": "hit", "x": 520, "y": [118, 212, 232], "s": 0.24, "loop": [0.6, 0], "swing": 10, "bob": 7, "depth": 0.45}]}]});update()
+ story.value=JSON.stringify({"font": "Samantha", "style": "cinema", "assets": {"kite": [{"d": "M0 -90L67 -12L0 93L-67 -12Z", "fill": "#fd4960", "line": 6}, {"d": "M0 -90V93L-67 -12Z", "fill": "#ffd34a", "line": 4}, {"d": "M0 92Q48 122 8 169", "line": 5, "stroke": "#fff4cc"}]}, "shots": [{"text": "පුංචි නිමල් පාර දිගේ දිව්වා.", "cue": "දිව්වා", "action": "run", "view": {"sync": "hit", "zoom": [1.03, 1.13, 1.08], "y": [640, 590, 608]}, "layers": [{"set": "street", "depth": 0.35}, {"x": [195, 251, 292], "y": 437, "s": 0.96, "look": 1, "pose": "walk", "mood": "happy", "talk": false, "sync": "hit", "r": [0, -5, 0], "who": "nimal"}, {"use": "kite", "sync": "hit", "x": [388, 445, 485], "y": 560, "s": 0.74, "loop": [0.6, 0], "swing": 10, "bob": 7, "depth": 1}]}, {"text": "එකපාරටම සරුංගලේ ඉගිලුණා!", "cue": "ඉගිලුණා", "action": "release", "view": {"sync": "hit", "zoom": [1.03, 1.13, 1.08], "y": [640, 590, 608]}, "layers": [{"set": "street", "depth": 0.35}, {"x": 244, "y": 437, "s": 0.96, "look": 1, "pose": "shock", "mood": "wow", "talk": false, "sync": "hit", "r": [0, -5, 0], "who": "nimal"}, {"use": "kite", "sync": "hit", "x": [485, 502, 562], "y": [560, 316, 118], "s": [0.74, 0.58, 0.24], "loop": [0.6, 0], "swing": 10, "bob": 7, "depth": 1}]}, {"text": "මගේ සරුංගලේ දැක්කද?", "cue": "දැක්කද", "action": "ask", "view": {"sync": "hit", "zoom": [1.03, 1.13, 1.08], "y": [640, 590, 608]}, "layers": [{"set": "street", "depth": 0.35}, {"x": 244, "y": 437, "s": 0.96, "look": 1, "pose": "ask", "mood": "sad", "talk": true, "sync": "hit", "r": [0, -5, 0], "who": "nimal"}, {"use": "kite", "sync": "hit", "x": 545, "y": 110, "s": 0.24, "loop": [0.6, 0], "swing": 10, "bob": 7, "depth": 0.45}]}, {"text": "අන්න ඒක හඳට ගිහින්!", "cue": "හඳට", "action": "reveal", "view": {"sync": "hit", "zoom": [1.03, 1.13, 1.08], "y": [640, 590, 608]}, "layers": [{"set": "street", "depth": 0.35}, {"x": 244, "y": 437, "s": 0.96, "look": 1, "pose": "search", "mood": "joy", "talk": false, "sync": "hit", "r": [0, -5, 0], "who": "nimal"}, {"use": "kite", "sync": "hit", "x": 520, "y": [118, 212, 232], "s": 0.24, "loop": [0.6, 0], "swing": 10, "bob": 7, "depth": 0.45}]}], "cast": {"nimal": {"body": "regular", "hair": "spike", "outfit": "stripes", "coat": "#1261bc"}}});update()
 }
 $('sample').onclick=()=>{if(story.value.trim()&&!confirm('දැනට ඇති පිටපත උදාහරණයෙන් මාරු කරන්නද?'))return;imported=null;story.value=JSON.stringify({"assets":{"bubble":[{"oval":[0,0,24,24],"fill":"#6adfef33","line":2,"stroke":"#7ff8ff99"},{"oval":[-7,-12,6,4],"fill":"#d5fcfe","line":0}],"reef":[{"d":"M-245 768Q180 681 475 756T1024 651V1530H-245Z","fill":[710,1150,"#39a596","#163258"],"line":0},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":-181,"y":851,"s":0.6133652976268155,"swing":7,"loop":[0.18,0]},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":-27,"y":851,"s":0.5487845906044303,"swing":7,"loop":[0.18,1]},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":127,"y":851,"s":0.37974837701040776,"swing":7,"loop":[0.18,2]},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":281,"y":851,"s":0.9039245319901658,"swing":7,"loop":[0.18,3]},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":435,"y":851,"s":0.2846332389384088,"swing":7,"loop":[0.18,4]},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":589,"y":851,"s":0.6420030976375901,"swing":7,"loop":[0.18,5]},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":743,"y":851,"s":0.9267745384229954,"swing":7,"loop":[0.18,6]},{"d":"M0 24 Q-58 -169 -5 -246 T-20 -412 Q116 -225 57 -124 L76 0Z","fill":[0,-400,"#12516b","#31a39c"],"line":0,"x":897,"y":851,"s":0.3381865459717608,"swing":7,"loop":[0.18,7]}],"beams":[{"d":"M-88 -190H46L-289 868H-604Z","fill":"#9ffeff12","line":0,"x":211,"loop":[0.07,211],"drift":29},{"d":"M-88 -190H46L-289 868H-604Z","fill":"#9ffeff12","line":0,"x":431,"loop":[0.07,431],"drift":29},{"d":"M-88 -190H46L-289 868H-604Z","fill":"#9ffeff12","line":0,"x":536,"loop":[0.07,536],"drift":29},{"d":"M-88 -190H46L-289 868H-604Z","fill":"#9ffeff12","line":0,"x":731,"loop":[0.07,731],"drift":29},{"d":"M-88 -190H46L-289 868H-604Z","fill":"#9ffeff12","line":0,"x":911,"loop":[0.07,911],"drift":29},{"use":"bubble","x":567,"y":[951,-70],"s":0.5223514965164019,"loop":[0.38,0],"drift":13},{"use":"bubble","x":173,"y":[1040,141],"s":0.6517372940520787,"loop":[0.38,1],"drift":13},{"use":"bubble","x":432,"y":[480,-4],"s":0.23804707743058903,"loop":[0.38,2],"drift":13},{"use":"bubble","x":113,"y":[455,169],"s":0.6056007462428605,"loop":[0.38,3],"drift":13},{"use":"bubble","x":604,"y":[384,106],"s":0.5579650645906867,"loop":[0.38,4],"drift":13},{"use":"bubble","x":104,"y":[618,14],"s":0.4910568807281154,"loop":[0.38,5],"drift":13},{"use":"bubble","x":431,"y":[409,46],"s":0.6285999819765707,"loop":[0.38,6],"drift":13},{"use":"bubble","x":406,"y":[607,84],"s":0.5695162064213525,"loop":[0.38,7],"drift":13},{"use":"bubble","x":204,"y":[1045,-88],"s":0.6100364492721027,"loop":[0.38,8],"drift":13},{"use":"bubble","x":56,"y":[707,161],"s":0.1807028349758702,"loop":[0.38,9],"drift":13},{"use":"bubble","x":242,"y":[754,-33],"s":0.6591272849304265,"loop":[0.38,10],"drift":13},{"use":"bubble","x":3,"y":[444,206],"s":0.21464880138096215,"loop":[0.38,11],"drift":13},{"use":"bubble","x":207,"y":[658,-86],"s":0.6176356265577084,"loop":[0.38,12],"drift":13},{"use":"bubble","x":136,"y":[872,-82],"s":0.3904659657866151,"loop":[0.38,13],"drift":13},{"use":"bubble","x":586,"y":[828,185],"s":0.6341372650484872,"loop":[0.38,14],"drift":13},{"use":"bubble","x":430,"y":[390,113],"s":0.2114554058794392,"loop":[0.38,15],"drift":13},{"use":"bubble","x":95,"y":[1037,206],"s":0.18430717185200757,"loop":[0.38,16],"drift":13},{"use":"bubble","x":623,"y":[362,-63],"s":0.25659681515347377,"loop":[0.38,17],"drift":13},{"use":"bubble","x":699,"y":[940,-14],"s":0.5321868498297045,"loop":[0.38,18],"drift":13},{"use":"bubble","x":589,"y":[355,-28],"s":0.6038228350070982,"loop":[0.38,19],"drift":13}],"arm":[{"d":"M-32 0C-61 114 -135 60 -120 22C-175 80 -112 134 -57 135 Q12 138 35 22Z","fill":[-12,134,"#ff8292","#c63578"],"line":6},{"oval":[-52,111,9,8],"fill":"#ffaba0","line":0},{"oval":[-86,106,8,7],"fill":"#ffaba0","line":0}],"pearl":[{"oval":[0,0,52,52],"fill":[-52,52,"#fffefa","#3eefff"],"line":4,"glow":68},{"oval":[-17,-22,11,9],"fill":"white","line":0},{"d":"M0 -40L6 -5L39 0L4 7L0 39L-6 7L-36 0L-5 -7Z","fill":"#fff3e1","line":0,"x":27,"y":-34,"loop":[0.41,0],"swing":30}],"coral":[{"d":"M0 8Q26 -69 11 -160M11 -30Q85 -74 72 -134M13 -71Q-64 -105 -66 -152","fill":null,"line":27,"stroke":"#e56a7d"},{"oval":[0,0,65,35],"fill":"#1f365d","line":0}],"close":[{"use":"coral","x":17,"y":1042,"s":1.33},{"use":"coral","x":682,"y":990,"s":1.72},{"oval":[-184,1081,111,86],"fill":"#183854","line":0},{"oval":[-92,1116,111,86],"fill":"#183854","line":0},{"oval":[0,1113,111,86],"fill":"#183854","line":0},{"oval":[92,1071,111,86],"fill":"#183854","line":0},{"oval":[184,1066,111,86],"fill":"#183854","line":0},{"oval":[276,1095,111,86],"fill":"#183854","line":0},{"oval":[368,1088,111,86],"fill":"#183854","line":0},{"oval":[460,1058,111,86],"fill":"#183854","line":0},{"oval":[552,1103,111,86],"fill":"#183854","line":0},{"oval":[644,1079,111,86],"fill":"#183854","line":0},{"oval":[736,1110,111,86],"fill":"#183854","line":0},{"oval":[828,1099,111,86],"fill":"#183854","line":0},{"oval":[920,1089,111,86],"fill":"#183854","line":0},{"oval":[1012,1093,111,86],"fill":"#183854","line":0}],"pipi":[{"use":"arm","x":-63,"y":57,"s":0.93,"loop":[0.68,0],"swing":14},{"use":"arm","x":61,"y":44,"s":1,"sx":-1,"loop":[0.64,2],"swing":11},{"use":"arm","x":-17,"y":83,"s":0.75,"r":-36,"loop":[0.59,2],"swing":17},{"use":"arm","x":24,"y":84,"s":0.65,"sx":-1,"r":32,"loop":[0.6,1],"swing":12},{"oval":[0,-11,153,145],"fill":[-155,132,"#ffbe94","#ff5386"],"line":7},{"oval":[-85,-103,26,12],"fill":"#ffe5a8","line":0},{"oval":[-40,-125,12,6],"fill":"#ffe5a8","line":0},{"x":-57,"y":-4,"blink":true,"parts":[{"oval":[0,0,41,51],"fill":"#fff3e1","line":5},{"oval":[12,1,22,32],"fill":"#211d39","line":0},{"oval":[18,-11,8,10],"fill":"white","line":0}]},{"oval":[-97,46,20,12],"fill":"#ed446f","line":0},{"x":57,"y":-4,"blink":true,"parts":[{"oval":[0,0,41,51],"fill":"#fff3e1","line":5},{"oval":[12,1,22,32],"fill":"#211d39","line":0},{"oval":[18,-11,8,10],"fill":"white","line":0}]},{"oval":[97,46,20,12],"fill":"#ed446f","line":0},{"voice":true,"y":57,"parts":[{"oval":[0,0,18,16],"fill":"#211d39","line":0},{"oval":[0,6,11,6],"fill":"#ff9793","line":0}]},{"d":"M-89 -121Q-81 -218 2 -211 Q83 -210 89 -126Z","fill":"#ffc036","line":6},{"d":"M-111 -121Q-25 -149 116 -127L111 -106Q0 -117 -111 -101Z","fill":"#ffde78","line":6},{"oval":[24,-174,30,30],"fill":"#4b3752","line":6},{"oval":[24,-174,20,20],"fill":"#a4fffc","line":3,"glow":29}],"shell":[{"d":"M-108 0Q-81 114 103 0Z","fill":"#e98793","line":6},{"d":"M-95 0Q-150 -85 -106 -114 Q-43 -165 4 -122 Q80 -167 116 -69L94 0Z","fill":[-141,0,"#ffb795","#973c79"],"line":5,"sync":"hit","sy":[0.08,0.12,1,1,1]}]},"shots":[{"text":"මුහුදු පතුලේ පුංචි බූවල්ලෙක් හිටියා.","cue":"බූවල්ලෙක්","action":"swim","actor":"pipi","place":"reef","sky":[0,1100,"#0db6ce","#141844"],"view":{"zoom":[1,1.08],"x":360,"y":[640,548]},"layers":[{"use":"beams","x":0,"y":0,"s":1,"depth":0.24},{"use":"reef","x":0,"y":0,"s":1,"depth":0.67},{"oval":[259,804,141,27],"fill":"#18274766","line":0},{"use":"shell","x":530,"y":796,"s":1,"sy":0.1},{"use":"pipi","x":[-45,159,247,245,245],"y":504,"s":0.97,"loop":[0.52,0],"bob":11,"swing":4,"sync":"hit","r":[-9,0,9,3,0]},{"use":"close","x":0,"y":0,"s":1,"depth":1.22}],"sfx":false},{"text":"එකපාරටම බෙල්ලෙක් කට ඇරියා!","cue":"ඇරියා","action":"open","actor":"pipi","place":"reef","sky":[0,1100,"#0db6ce","#141844"],"view":{"zoom":[1,1.17],"x":360,"y":[640,548]},"layers":[{"use":"beams","x":0,"y":0,"s":1,"depth":0.24},{"use":"reef","x":0,"y":0,"s":1,"depth":0.67},{"oval":[259,804,141,27],"fill":"#18274766","line":0},{"use":"shell","x":530,"y":796,"s":1,"sy":1},{"use":"pipi","x":230,"y":504,"s":0.97,"loop":[0.52,0],"bob":11,"swing":4,"sync":"hit","r":[-9,0,9,3,0]},{"use":"close","x":0,"y":0,"s":1,"depth":1.22}],"sfx":"stop"},{"text":"ඇතුළේ දිලිසෙන මුතු ඇටයක්!","cue":"මුතු","action":"glow","actor":"pipi","place":"reef","sky":[0,1100,"#0db6ce","#141844"],"view":{"zoom":[1,1.36,1.19],"x":[360,431],"y":[640,548]},"layers":[{"use":"beams","x":0,"y":0,"s":1,"depth":0.24},{"use":"reef","x":0,"y":0,"s":1,"depth":0.67},{"oval":[259,804,141,27],"fill":"#18274766","line":0},{"parts":[{"d":"M-116 0 Q0 -165 116 0 Q0 124 -116 0Z","fill":"#df7b99","line":5}],"x":533,"y":792},{"use":"pearl","x":531,"y":[713,705,526,538,530],"s":[0.3,0.5,1.25,1,1],"sync":"hit","bob":12,"loop":[0.64,1]},{"use":"pipi","x":230,"y":504,"s":0.97,"loop":[0.52,0],"bob":11,"swing":4,"sync":"hit","r":[-9,0,9,3,0]},{"use":"close","x":0,"y":0,"s":1,"depth":1.22}],"sfx":"gift"},{"text":"ඒක දැකලා බූවල්ලා උඩ පැන්නා!","cue":"පැන්නා","action":"leap","actor":"pipi","place":"reef","sky":[0,1100,"#0db6ce","#141844"],"view":{"zoom":[1.12,1],"x":360,"y":[640,548]},"layers":[{"use":"beams","x":0,"y":0,"s":1,"depth":0.24},{"use":"reef","x":0,"y":0,"s":1,"depth":0.67},{"oval":[259,804,141,27],"fill":"#18274766","line":0},{"parts":[{"d":"M-116 0 Q0 -165 116 0 Q0 124 -116 0Z","fill":"#df7b99","line":5}],"x":533,"y":792},{"use":"pearl","x":531,"y":530,"s":1,"sync":"hit","bob":12,"loop":[0.64,1]},{"use":"pipi","x":230,"y":[537,585,318,481,502],"s":0.97,"loop":[0.52,0],"bob":11,"swing":4,"sync":"hit","r":[-9,0,9,3,0]},{"use":"close","x":0,"y":0,"s":1,"depth":1.22}],"sfx":"shock"}]},null,2);update()}
 story.oninput=()=>{imported=null;update()}
