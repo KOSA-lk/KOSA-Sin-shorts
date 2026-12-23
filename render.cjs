@@ -12,9 +12,9 @@ async function main(){
  if(!cues.length||cues.some(([a,b,t],i)=>!Number.isFinite(a+b)||a<0||b<=a||b>duration+.04||!t.trim()||i&&a<cues[i-1][1]))throw Error('Caption timing')
  const out=fs.mkdtempSync(file('render-')),dest=out+'/short.mp4'
  fs.writeFileSync(out+'/short.srt',cues.map(([a,b,t],i)=>[i+1,stamp(a)+' --> '+stamp(b),t,''].join('\n')).join('\n'))
- const dir=process.env.KOSA_FONTS||p.join(require('os').homedir(),'.cache/kosa-sin-shorts/fonts')
+ const dir=process.env.KOSA_FONTS||([__dirname,p.join(require('os').homedir(),'.cache/kosa-sin-shorts/fonts')].find(d=>['samantha.ttf','sl-madhura.ttf'].every(f=>fs.existsSync(p.join(d,f))))||__dirname)
  const font=f=>fs.readFileSync(f,'base64')
- const fonts=fs.existsSync(p.join(dir,'samantha.ttf'))?{SamanthaLocal:font(p.join(dir,'samantha.ttf')),MadhuraLocal:font(p.join(dir,'sl-madhura.ttf'))}:{NotoLocal:font('node_modules/@fontsource/noto-sans-sinhala/files/noto-sans-sinhala-sinhala-800-normal.woff2')}
+ const fonts=['samantha.ttf','sl-madhura.ttf'].every(f=>fs.existsSync(p.join(dir,f)))?{SamanthaLocal:font(p.join(dir,'samantha.ttf')),MadhuraLocal:font(p.join(dir,'sl-madhura.ttf'))}:{NotoLocal:font('node_modules/@fontsource/noto-sans-sinhala/files/noto-sans-sinhala-sinhala-800-normal.woff2')}
  console.log(out,Object.keys(fonts))
  const browser=await require('playwright').chromium.launch({executablePath:chrome,args:['--enable-unsafe-swiftshader']})
  let enc
