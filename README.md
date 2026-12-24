@@ -62,6 +62,4 @@ Studio supports custom layered art, automatic drafts and legacy projects. Plain 
 
 ## Files and permissions
 
-Samantha (designed by Pushpananda Ekanayaka) and SL-Madhura (SARASOFT CREATIONS, Sahan Thanthiriwaththa) are bundled with redistribution permission confirmed by the repository owner. Their creators retain their rights. Noto Sans Sinhala is provided under [SIL OFL 1.1](OFL.txt). The same fonts are embedded in the offline editor. No system font installation is required.
-
 For the original code-driven renderer, use [SKILL.md](SKILL.md) with Node 20+, npm and curl. Use a persistent installation, run node setup.cjs to check dependencies and keep projects outside this folder. The original workflow uses Three.js, Playwright and FFmpeg. [Pinned sources](sources.json) cover Three.js Skills, Watch, REA Video, Shot Director and Webapp Testing. The browser workflow is standalone. See [CHAT.md](CHAT.md) for Python packaging and automated browser export.
