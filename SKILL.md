@@ -5,6 +5,11 @@ description: Create an original vertical Sinhala cartoon short from a script and
 
 # KOSA Sin shorts
 
+## Studio 6.1
+
+Use Studio 6.1 index.html. Keep one fixed Samantha size throughout, dark rounded stroke, ivory and gold emphasis. Supply verbatim spoken text. Studio splits it into 1–2 word captions. Prefer word anchors from narration or matching SRT. Keep each shot long enough for the action. Never resize captions, split Sinhala words or bake subtitles into artwork. Use a detailed location in every shot including explanations. For rail scenes start with {"set":"railway","depth":0.35}, for industrial interiors use {"set":"factory","depth":0.35}. Add a separate middle plane with story-specific props, contact shadows under subjects and a near edge element at depth 1.15. For other places author equivalent custom layers with atmospheric distance, directional light, surface texture and subtle parallax. Keep the caption band clear. Avoid empty gradients, concentric circles and floating diagram parts. On a limited chat budget reuse named assets and return compact JSON for Studio.
+
+
 ## Studio 6 character design
 
 Use the built-in **stick** rig for people in new stories. White round faces, fine dark curved limbs, tiny hands and feet, simple shaded capsule bodies and graphic expressions define the style. Choose hair, build, clothing and colors for each role and age. No caps, bandanas, eye patches, pirate styling or nautical scenery by default. Include headwear only if the story calls for it. Keep the same identity across shots. Change wardrobe for a story reason with a shot override. No prior clip is required.
@@ -54,6 +59,6 @@ Example structure only, replace times and content with verified speech.
 }
 ```
 
-Use absolute seconds. Shots start at zero and end at the next start or audio end. Cues are nonoverlapping [start,end,Unicode text,optional emphasis]. Use one to three words per beat, keep complete clusters. Use white on navy stroke and gold for emphasis. Reserve the lower middle around 71% for captions, clear of faces, hands and key props. No watermarks. Use drawLabel for additional text, center alignment and Infinity width after measuring. Use accent=true for Madhura detail. Inspect හඬ, මු, මූ, තු, ට්, දු, ධි and new joins. Fix broken legacy mappings locally or explicitly use the Unicode fallback.
+Use absolute seconds. Shots start at zero and end at the next start or audio end. Cues are nonoverlapping [start,end,Unicode text,optional emphasis]. Use one or two words per beat, keep complete clusters. Use white on navy stroke and gold for emphasis. Reserve the lower middle around 71% for captions, clear of faces, hands and key props. No watermarks. Use drawLabel for additional text, center alignment and Infinity width after measuring. Use accent=true for Madhura detail. Inspect හඬ, මු, මූ, තු, ට්, දු, ධි and new joins. Fix broken legacy mappings locally or explicitly use the Unicode fallback.
 
 Read example.js as a working rig test. In the job's scene.js define window.build=(THREE,g,shots)=>{ ... return (t,i,u)=>{ ... } }. The renderer awaits build once. Draw the complete 1080×1920 frame on g each time at absolute t seconds, shot index i and local u seconds. Use the frame clock for every animated property, seeded effects and deterministic cuts. Use renderer.domElement with drawImage as in the example. Network requests are blocked. Use procedural models or inline local assets as data URLs. Replace test choreography, camera, setting and props. Check actual rendered frames. Match each action to the voice.

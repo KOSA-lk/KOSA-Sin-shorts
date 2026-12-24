@@ -1,5 +1,10 @@
 # Original artwork for Studio 6
 
+## Studio 6.1
+
+Use Studio 6.1 index.html. Keep one fixed Samantha size throughout, dark rounded stroke, ivory and gold emphasis. Supply verbatim spoken text. Studio splits it into 1–2 word captions. Prefer word anchors from narration or matching SRT. Keep each shot long enough for the action. Never resize captions, split Sinhala words or bake subtitles into artwork. Use a detailed location in every shot including explanations. For rail scenes start with {"set":"railway","depth":0.35}, for industrial interiors use {"set":"factory","depth":0.35}. Add a separate middle plane with story-specific props, contact shadows under subjects and a near edge element at depth 1.15. For other places author equivalent custom layers with atmospheric distance, directional light, surface texture and subtle parallax. Keep the caption band clear. Avoid empty gradients, concentric circles and floating diagram parts. On a limited chat budget reuse named assets and return compact JSON for Studio.
+
+
 Use this contract to draw any new subject, including ones absent from the default cast. The AI reading the script is the artist and director. Design an original style sheet for the current story before writing the plan. Never ask the user to choose from a fixed menu. Write valid UTF-8 JSON. No executable code, network URLs, raw HTML or external assets in a project.
 
 ## Studio 6 character design

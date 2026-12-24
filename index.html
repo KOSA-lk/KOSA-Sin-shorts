@@ -20,7 +20,7 @@
 <div class="row"><button id="cut">Set start</button><button id="hit">Set action</button><button id="useSub" onclick="document.getElementById('subFile').click()">Import SRT</button><button id="noSub">Clear SRT</button><input type="file" hidden accept=".srt" id="subFile"></div>
 <small>Save plan එකෙන් timing, captions සහ scenes තියාගන්න. Voice file එක වෙනම තබන්න.</small></details>
 <details><summary>ChatGPT · Claude · Gemini</summary><small>AI chat එකට මේ උපදෙස් සහ ඔබේ පිටපත දෙන්න. ලැබෙන JSON එක ඉහළ කොටුවට paste කරන්න. සාමාන්‍ය පිටපතකදී ස්වයංක්‍රීයව දර්ශන තෝරාගනී.</small><textarea id="prompt" rows="4" readonly>https://github.com/KOSA-lk/KOSA-Sin-shorts
-Use the official Studio 6 index.html renderer only. Define each human once in cast with body, hair, hairColor, outfit and coat. Reference by who in every layer. Use the Studio 6 stick rig with white circular heads, thin limbs and no hats by default. Read kite.json, Samantha captions, SL-Madhura details, cinematic layered sets and audio-synced reactions. Do not reimplement in another HTML or video engine. Read CHAT.md and ART.md. Reply in Sinhala mixed with familiar English editing words. Ask for only my missing script and audio together. Analyze actual narration first. Automatically direct a new custom scene plan. Invent and draw the cast, costumes, sets, props and motion from my story with original vector assets, layers and keyframes. Use real cue times if available, otherwise mark estimates. Do not ask me for a storyboard. Return a rendered video, SRT and reusable plan.json if possible, otherwise give the Studio 6 project. Keep inputs private.
+Use Studio 6.1 index.html. Keep one fixed Samantha size throughout, dark rounded stroke, ivory and gold emphasis. Supply verbatim spoken text. Studio splits it into 1–2 word captions. Prefer word anchors from narration or matching SRT. Keep each shot long enough for the action. Never resize captions, split Sinhala words or bake subtitles into artwork. Use a detailed location in every shot including explanations. For rail scenes start with {"set":"railway","depth":0.35}, for industrial interiors use {"set":"factory","depth":0.35}. Add a separate middle plane with story-specific props, contact shadows under subjects and a near edge element at depth 1.15. For other places author equivalent custom layers with atmospheric distance, directional light, surface texture and subtle parallax. Keep the caption band clear. Avoid empty gradients, concentric circles and floating diagram parts. On a limited chat budget reuse named assets and return compact JSON for Studio. Define each human once in cast with body, hair, hairColor, outfit and coat. Reference by who in every layer. Use the Studio 6 stick rig with white circular heads, thin limbs and no hats by default. Read kite.json, Samantha captions, SL-Madhura details, cinematic layered sets and audio-synced reactions. Do not reimplement in another HTML or video engine. Read CHAT.md and ART.md. Reply in Sinhala mixed with familiar English editing words. Ask for only my missing script and audio together. Analyze actual narration first. Automatically direct a new custom scene plan. Invent and draw the cast, costumes, sets, props and motion from my story with original vector assets, layers and keyframes. Use real cue times if available, otherwise mark estimates. Do not ask me for a storyboard. Return a rendered video, SRT and reusable plan.json if possible, otherwise give the Studio 6.1 project. Keep inputs private.
 If you cannot read the repo ask for ART.md. Never substitute a previous story or generic pose list.
 </textarea><button id="copy">Copy prompt</button></details>
 <div id="status" role="status">පළමුව පිටපත සහ හඬ පටය එකතු කරන්න.</div>
@@ -91,12 +91,52 @@ window.drawLabel=(g,str,x,y,size,color,max=1650,accent=false,measure=false)=>{
  let width=parts.reduce((n,r)=>n+r.w,0),scale=Math.min(1,max/(width||1))
  if(measure)return width
  g.save();g.translate(x,y);g.scale(scale,1);let dx=g.textAlign==='center'?-width/2:0;g.textAlign='left';g.fillStyle=color
- for(const part of parts){g.font=part.font;g.lineJoin="round";g.lineWidth=size*.095;g.strokeStyle="#141126";g.strokeText(part.value,dx,0);g.fillText(part.value,dx,0);dx+=part.w}
+ for(const part of parts){g.font=part.font;g.lineJoin="round";g.lineWidth=size*.12;g.strokeStyle="#141126";g.strokeText(part.value,dx,0);g.fillText(part.value,dx,0);dx+=part.w}
  g.restore();return width*scale
 }
 }
 
 // Measure with the actual Sinhala converter and browser fonts. Never squeeze glyphs.
+
+// Measure once per project. Never scale individual cues or break Sinhala clusters.
+window.shortCaptions=function(g,rows,accent=false,fit=(a,b,p)=>a+(b-a)*p,anchors=[]){
+ const widths=new Map(),times=new Map(anchors.map(([i,a,b])=>[i,[a,b]]))
+ function width(x){
+  if(!widths.has(x))widths.set(x,drawLabel(g,x,0,0,88,'white',Infinity,accent,true))
+  return widths.get(x)
+ }
+ g.save()
+ const out=[]
+ let index=0,widest=1
+ for(const [a,b,text,highlight] of rows){
+  const words=text.trim().split(/\s+/u),groups=[]
+  for(const word of words){
+   const prev=groups.at(-1),start=times.get(index)?.[0],end=times.get(index-1)?.[1]
+   if(prev&&!/[.!?,…\s]/u.test(prev)&&!(start-end>.18)&&width(prev+' '+word)<=870)groups[groups.length-1]+=' '+word
+   else groups.push(word)
+   widest=Math.max(widest,width(word))
+   if(/[\p{L}\p{N}]/u.test(word))index++
+  }
+  const weights=groups.map(x=>Array.from(x).length+2),total=weights.reduce((x,y)=>x+y,0)
+  let pos=0,from=a
+  groups.forEach((x,j)=>{
+   pos+=weights[j]
+   const last=j===groups.length-1,to=last?b:fit(a,b,pos/total)
+   out.push([from,to,x,last&&(highlight??true)])
+   from=to
+  })
+ }
+ g.restore()
+ return {rows:out,size:Math.min(88,Math.floor(88*865/widest))}
+}
+window.paintCaption=function(g,c,size,accent=false){
+ g.save();g.textAlign='center';g.textBaseline='alphabetic'
+ g.shadowColor='#130725bd';g.shadowBlur=9;g.shadowOffsetY=5
+ const color=c[3]?'#ffdb48':/[?？]/u.test(c[2])?'#78f3fc':'#fffdf3'
+ drawLabel(g,c[2],540,1390,size,color,Infinity,accent)
+ g.restore()
+}
+
 window.cardText=function(g,text,x,y,width,height,size,color){
  const words=String(text).trim().split(/\s+/u)
  g.save()
@@ -138,6 +178,54 @@ function star(x,y,r,c=yellow,rot=0,n=5){at(x,y,1,()=>{let p=new Path2D;for(let j
 function lights(y,wave=53){line('M-90 '+y+' q450 '+wave*2+' 900 0',5);for(let j=0;j<20;j++){let x=j*47-90,h=y+4*wave*(x+90)*(810-x)/810000,c=[yellow,'#ff536a','#50ffe1','#fff8cd'][j%4];rect(x,h,6,12,ink);glow(x,h+17,32+8*S(t*5+j),c+'77');oval(x,h+16,6,9,c);oval(x-2,h+14,2,3,white)}}
 function palm(x,y,k){at(x,y,k,()=>{path('M-22 20 Q-6 -130 68 -262 Q19 -118 20 20Z','#292044',3)
 at(66,-251,1,()=>{for(let j=0;j<7;j++)at(0,0,1,()=>path('M0 0 Q60 -74 157 15 L96 -5 L105 7 L75 -5 L78 6 Q40 -8 0 0','#15334d',3),j*.91+.09*S(t+j))})})}
+
+function locationPlate(inside){
+ if(inside){
+ rect(-500,-500,1800,2300,grad(0,1200,'#101930','#34506c','#13223a'))
+ for(let x=-310;x<1080;x+=202){
+ rect(x,100,187,460,grad(100,560,'#174473','#76c2d3','#ffd599'),4,9,'#132139')
+ for(let j=0;j<6;j++)rect(x+j*31,530-rnd(x+j)*112,32,144,'#365475')
+ rect(x+90,100,7,460,'#1b3450')
+ for(let y=190;y<560;y+=89)rect(x,y,187,6,'#19324c')
+ rect(x-13,-200,18,991,'#111c31')
+ }
+ for(let y of [65,555,712])rect(-500,y,1800,21,'#101c33')
+ for(let x of [55,664]){
+ for(let j=0;j<3;j++){rect(x-15+j*19,568,12,205,'#52748a',5,3);rect(x-17+j*19,618,16,9,'#16253d')}
+ rect(x-3,-100,6,282,ink);path('M'+x+' 170l-42 45h84Z','#223552',4)
+ oval(x,216,36,6,'#fff4bb');glow(x,216,150,'#ffb04daa')
+ }
+ path('M90 110 L208 110 L850 938 L490 938Z','#f7ebbe18')
+ }else{
+ rect(-500,-600,1800,2400,grad(-100,700,'#24518e','#72cce1','#ffe6ab','#f58859'))
+ glow(502,350,330,'#ffdd88cc');oval(502,350,66,66,'#fffbd9')
+ for(let j=0;j<11;j++)at((j*157+t*5)%1450-380,150+rnd(j)*280,.55+rnd(j),()=>path('M-160 0Q-126 -22 -70 -18Q-30 -76 12 -46Q69 -51 94 -13L170 0Z','#fff6dd88'))
+ for(let j=0;j<3;j++)for(let k=-3;k<7;k++)oval(k*210,740+j*75+rnd(k+j)*90,285,320,['#798ca3','#456c80','#245261'][j])
+ for(let k=-2;k<8;k++)house(134*k,635+rnd(k)*43,.17)
+ palm(35,737,1.42);palm(655,760,1.17)
+ for(let x of [117,679]){
+ rect(x,376,10,390,'#302a40');rect(x-35,400,81,8,'#302a40')
+ for(let y of [397,420])line('M'+x+' '+y+'q281 96 562 0',2,'#433349')
+ }
+ glow(515,441,369,'#ffb15f55')
+ }
+ rect(-500,758,1800,1010,grad(758,1250,...(inside?['#607086','#172338']:['#a97358','#43344a'])))
+ for(let k=-10;k<=10;k++)line('M360 720L'+(360+k*430)+' 1540',2,'#10142c44')
+ for(let j=1;j<12;j++){
+ let y=760+6*j*j
+ rect(-500,y,1800,3,'#15182c74');rect(-500,y+3,1800,2,'#ffdf9744')
+ }
+ for(let j=0;j<110;j++)oval(rnd(j)*950-110,760+rnd(j+7)*575,2+8*rnd(j),2,'#0b16252e')
+ if(!inside){
+ for(let j=1;j<11;j++){let y=758+j*j*8,w=46+j*j*3;rect(360-w,y,w*2,3+j*2,'#3a2a36',3)}
+ for(let d of [-1,1]){let x=360+d*30;let l='M'+x+' 758l'+(d*348)+' 800';line(l,14,'#241f32');line(l,6,'#d6b699')}
+ rect(36,485,14,295,ink);rect(8,413,70,154,ink,30)
+ for(let j=0;j<3;j++)oval(43,446+j*44,15,16,j?'#424553':'#ff5844')
+ glow(43,446,74,'#ff543caa')
+ }
+ for(let j=0;j<30;j++)oval(rnd(j)*800-40,720-(rnd(j+1)*700+t*9)%700,2,2,'#fff4c269')
+}
+
 function sky(f=0){
 rect(-350,-700,1500,2400,grad(-50,1020,'#100f3e','#34429d','#b85898','#ff9946'))
 for(let j=0;j<96;j++){let x=rnd(j)*1100-160,y=rnd(j+7)*760,r=1+rnd(j+4)*2+S(j+t*3);if(j%6===0)star(x,y,r*2,white,.1,4);else oval(x,y,r,r,white)}
@@ -540,6 +628,8 @@ window.kosaLayer=(n,time,local,delta,level,p)=>{
  t=time;u=local;lip[Math.round(t*30)]=level
  if(n.set){
   switch(n.set){
+   case 'railway':locationPlate(false);break
+   case 'factory':locationPlate(true);break
    case 'workshop':room();glow(235,302,304,'#7bd1ff70');glow(590,600,389,'#ffad4290');break
    case 'street':street();glow(532,354,452,'#ffba5355');break
    case 'night':sky();break
@@ -731,7 +821,7 @@ function storyDraft(raw){
  book.fish=[path('M-49 0L-106 -48V48Z','#ffb437',5),oval(0,0,67,44,'#ff8e42',5),oval(31,-5,13,14,cream),oval(35,-5,7,8,ink)]
  book.gift=[box(-66,-48,132,109,8,outfit,6),box(-75,-55,150,29,8,accent,6),box(-12,-59,24,118,3,cream,4),oval(-17,-65,22,13,accent,5),oval(17,-65,22,13,accent,5)]
  book.rocket=[path('M-25 29L0 126L25 29Z','#ffa62b'),path('M0 -104Q55 -60 37 63H-37Q-55 -60 0 -104Z',cream,6),oval(0,-11,21,21,'#479bd8',5),path('M-39 -44Q-22 -92 0 -104Q22 -92 39 -44Z','#fc4653',4)]
- const places=[['space',/අභ්‍යවකාශ|අහසේ තරු|රොකට්|space|rocket/i],['sea',/මුහුද|වෙරළ|සාගර|දූපත|beach|sea\b|ocean/i],['city',/නගර|පාරේ|පාසල|පාසල්|බස්|city|street|school/i],['forest',/කැල|වනය|වනාන්තර|forest|jungle/i],['hill',/කන්ද|කඳු|mountain|hill/i],['home',/ගෙදර|ගෙට|කාමර|home|room/i]]
+ const places=[['railway',/දුම්රිය|රේල්|කෝච්චි|railway|railroad|\btrain\b/i],['factory',/කර්මාන්තශාලා|factory|industrial/i],['space',/අභ්‍යවකාශ|අහසේ තරු|රොකට්|space|rocket/i],['sea',/මුහුද|වෙරළ|සාගර|දූපත|beach|sea\b|ocean/i],['city',/නගර|පාරේ|පාසල|පාසල්|බස්|city|street|school/i],['forest',/කැල|වනය|වනාන්තර|forest|jungle/i],['hill',/කන්ද|කඳු|mountain|hill/i],['home',/ගෙදර|ගෙට|කාමර|home|room/i]]
  const props=[['star',/තරුව|තරු|star\b/i],['fish',/මාළුව|මාලු|fish/i],['ball',/බෝල|පන්දුව|ball\b/i],['kite',/සරුංගල|kite\b/i],['gift',/තෑගි|තෑග්ග|gift|present/i],['rocket',/රොකට්|rocket/i]]
  const find=(list,x)=>list.find(([n,r])=>r.test(x))?.[0]
  function set(place,dark){
@@ -775,7 +865,7 @@ function storyDraft(raw){
  const thing=explicit&&!find(kind,text)&&['jump','drop','fly'].includes(pose)
  const run=pose==='run',jump=pose==='jump'&&!thing,look=pose==='look',x=run?[132,252,333,376,386]:object?251:350
  const y=jump?[644,681,362,646,644]:pose==='fly'&&!thing?[644,601,424,375,351]:pose==='drop'&&!thing?[315,420,644,621,644]:[644,651,639,644,644]
- const layers=[{...use(bg),depth:.34},{...oval(0,0,145,24,'#10102e60'),x,y:941,s:jump?[1,1,.56,1,1]:1,sync:'hit'},
+ const layers=[['railway','factory'].includes(place)?{set:place,depth:.34}:{...use(bg),depth:.34},{...oval(0,0,145,24,'#10102e60'),x,y:941,s:jump?[1,1,.56,1,1]:1,sync:'hit'},
  {...use(actor+'_'+(thing?'look':pose)),x,y,s:1.11,loop:[run?3.6:.47,0],bob:run?7:2,sync:'hit',r:jump?[0,7,-6,3,0]:0,depth:1}]
  if(profile){
  const [shape,hair,clothes,tint]=profile
@@ -1025,6 +1115,7 @@ function speechMap(){
  return {fit,gaps}
 }
 const wordWeight=x=>Array.from(x.replace(/[\s.,!…?“”'’"්‍]/gu,'')).length*.7+x.trim().split(/\s+/).length*1.4
+let captionSize=88
 function plan(){
  const raw=story.value.trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim()
  const obj=raw[0]==='{'?JSON.parse(raw):{}
@@ -1069,31 +1160,37 @@ function plan(){
  speechPlan(obj,fit,gaps,rows)
  $('report').textContent=projectMode+' · '+timingReport.mode+' · '+gaps.length+' pauses · '+timingReport.wordMatches+' matched words'
  if(scenes.some((s,i)=>!Number.isFinite(s.at)||(i?s.at<=scenes[i-1].at:s.at!==0)||s.at>=duration))throw Error('Shot times 0s සිට පිළිවෙළට audio එක ඇතුළේ යොදන්න.')
- if(rows)cues=rows.map(([a,b,x,h])=>[a,Math.min(b,duration),x,!!h])
+ if(rows)cues=rows.map(([a,b,x,h])=>[a,Math.min(b,duration),x,h])
  for(let [j,s] of scenes.entries()){
  s.end=scenes[j+1]?.at??duration
  const len=s.end-s.at
  if(!rows){
- const words=s.text.trim().split(/\s+/),groups=[]
- for(let w of words){let last=groups.at(-1);if(last&&last.length+w.length<16&&!last.includes(' '))groups[groups.length-1]+=' '+w;else groups.push(w)}
- let total=groups.reduce((n,x)=>n+wordWeight(x),0),done=0
- for(const [k,x] of groups.entries()){
- const a=fit(s.at,s.end,done/total);done+=wordWeight(x)
- let b=fit(s.at,s.end,done/total)
- const gap=gaps.find(([l,r])=>l>a+.18&&l<b&&r>=b-.09&&r-l>.34)
- if(gap)b=Math.min(b,gap[0]+.12)
- cues.push([a,b,x,k===groups.length-1])
- }
+ cues.push([s.at,s.end,s.text,true])
  }
  const pos=typeof s.cue==='string'&&s.cue?s.text.indexOf(s.cue):-1
  let hit=pos>0?fit(s.at,s.end,wordWeight(s.text.slice(0,pos))/wordWeight(s.text)):s.at+Math.min(.16,len*.14)
  if(rows&&pos>=0){const c=cues.find(([a,b,x])=>a>=s.at-.04&&a<s.end&&x.includes(s.cue));if(c)hit=c[0]}
  s.impact=Math.max(s.at,Math.min(s.end-.001,Number.isFinite(s.hit)?s.hit:hit))
  }
+ const track=shortCaptions(ctx,cues,font.selectedIndex===1,fit,rows?[]:obj.anchors||[])
+ cues=track.rows;captionSize=track.size
+ if(!rows)for(const c of cues){
+ const gap=gaps.find(([l,r])=>l>c[0]+.18&&l<c[1]&&r>=c[1]-.09&&r-l>.34)
+ if(gap)c[1]=Math.min(c[1],gap[0]+.12)
+ }
  if(!rows&&obj.anchors?.length&&!scenes[0].take){
  const norm=x=>x.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'')
  const dict=new Map(obj.anchors.map(([i,a,b])=>[i,[a,b]]))
  let w=0
+ const spans=cues.map(c=>{
+ const start=dict.get(w)?.[0]
+ w+=c[2].split(/\s+/).filter(norm).length
+ return [start,dict.get(w-1)?.[1]]
+ })
+ if(spans.every(([a,b],i)=>Number.isFinite(a+b)&&a>=0&&a<b&&b<=duration&&(!i||a>=spans[i-1][1]))){
+ spans.forEach(([a,b],i)=>{cues[i][0]=a;cues[i][1]=Math.min(b+.055,spans[i+1]?.[0]??duration)})
+ }else{
+ w=0
  for(let j=0;j<cues.length;j++){
  const c=cues[j],first=dict.get(w)
  w+=c[2].split(/\s+/).filter(norm).length
@@ -1102,6 +1199,7 @@ function plan(){
  c[0]=first[0];if(prior)prior[1]=Math.min(prior[1],c[0])
  }
  if(last&&last[1]>c[0]+.04)c[1]=Math.min(last[1]+.055,next?next[0]:duration)
+ }
  }
  }
  timingReport.actions=scenes.map(s=>({at:s.at,hit:s.impact,end:s.end,cue:s.cue||'',action:s.action||s.take||'',subject:s.actor||'',setting:s.place||''}))
@@ -1138,10 +1236,7 @@ function frame(t){
  if(s.layers)storyFrame(ctx,s,t,s.silent?0:volume[Math.round(t*30)]||0)
  else draw(t,s,Math.min(1,(t-s.at)/Math.max(.001,s.end-s.at)),volume[Math.floor(t*30)]||0)
  const c=cues.find(x=>x[0]<=t&&x[1]>t)
- if(c){ctx.save();ctx.textAlign='center';ctx.shadowColor='#130725af';ctx.shadowBlur=9;ctx.shadowOffsetY=5;let n=94
- const accent=font.selectedIndex===1
- while(n>30&&drawLabel(ctx,c[2],0,0,n,'white',Infinity,accent,true)>875)n-=2
- drawLabel(ctx,c[2],536,1390,n,c[3]?'#ffda45':'#fffdf3',900,accent);ctx.restore()}
+ if(c)paintCaption(ctx,c,captionSize,font.selectedIndex===1)
  seek.value=t;$('clock').textContent=t.toFixed(1)+' / '+duration.toFixed(1)+' s'
 }
 const ts=x=>new Date(Math.round(x*1000)).toISOString().slice(11,23).replace('.',',')

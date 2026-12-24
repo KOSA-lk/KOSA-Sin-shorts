@@ -4,6 +4,8 @@
 
 # KOSA Sin Shorts
 
+**Studio 6.1** · හඬට ගැළපෙන කෙටි captions, video එක පුරා එකම අකුරු ප්‍රමාණය සහ අලුත් railway හා factory backgrounds.
+
 [**Open Cartoon Studio**](https://kosa-lk.github.io/KOSA-Sin-shorts/) · [Download offline editor](https://github.com/KOSA-lk/KOSA-Sin-shorts/raw/refs/heads/main/index.html) · [Chat instructions](CHAT.md) · [Agent skill](SKILL.md)
 
 සිංහල පිටපතක් සහ හඬ පටයක් ඇසුරෙන් 9:16 cartoon video එකක් සහ Unicode SRT ගොනුවක් සාදන්න. සාමාන්‍ය browser එකක Studio විවෘත කිරීමට වෙනත් software එකක් අවශ්‍ය නැහැ.
@@ -44,7 +46,7 @@ AI chat එකකට මේ repo එක භාවිත කරන්න කි�
 ChatGPT, Claude හෝ Gemini chat එකට මේ prompt එක දෙන්න.
 
 > https://github.com/KOSA-lk/KOSA-Sin-shorts  
-> Studio 6 official renderer, KOSA stick rig, cast සහ who, Samantha captions සහ SL-Madhura details භාවිත කරන්න. වෙනම HTML එකක් හදන්න එපා. CHAT.md සහ ART.md අනුව අලුත් short එකටම characters, backgrounds සහ animation keyframes අලුතින් design කරලා custom plan එක automatically හදන්න. Sinhala + English mix එකෙන් reply කරන්න. Script එකයි voice file එකයි ඉල්ලන්න. මගේ voice එක අහලා scene cuts, action cues සහ reactions time කරන්න. MP4 බැරි නම් Studio 6 plan.json දෙන්න.
+> Studio 6.1 official renderer, fixed-size 1–2 word voice captions, detailed layered locations, KOSA stick rig, cast සහ who, Samantha captions සහ SL-Madhura details භාවිත කරන්න. වෙනම HTML එකක් හදන්න එපා. CHAT.md සහ ART.md අනුව අලුත් short එකටම characters, backgrounds සහ animation keyframes අලුතින් design කරලා custom plan එක automatically හදන්න. Sinhala + English mix එකෙන් reply කරන්න. Script එකයි voice file එකයි ඉල්ලන්න. මගේ voice එක අහලා scene cuts, action cues සහ reactions time කරන්න. MP4 බැරි නම් Studio 6 plan.json දෙන්න.
 
 **අලුත් video එකකට** New video ඔබලා අලුත් script හෝ Open plan එකෙන් JSON එක දාන්න. Voice recording තෝරලා Cinematic mode එකෙන් Preview බලන්න. Chat එකේම ඉන්නවා නම් “New video එකක් හදමු. කලින් style එක තියාගෙන අලුත් script එකයි voice එකයි ඉල්ලන්න” කියන්න.
 

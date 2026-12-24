@@ -43,7 +43,7 @@ for(const head of [true,false])for(const [word,expected] of Object.entries({'ද
 }
 window.drawLabel=(g,str,x,y,size,color,max=1650,accent=false,measure=false)=>{
  window.checkOverlay(str)
- let head=size>=64&&!accent
+ let head=!accent
  const parts=String(str).split(/([\u0d80-\u0dff\u200c\u200d]+)/u).filter(Boolean).map(text=>{
  const si=/[\u0d80-\u0dff]/u.test(text)
  // Use Samantha's distinct nasal stroke for the complete Sinhala word at card sizes.
@@ -57,12 +57,52 @@ window.drawLabel=(g,str,x,y,size,color,max=1650,accent=false,measure=false)=>{
  let width=parts.reduce((n,r)=>n+r.w,0),scale=Math.min(1,max/(width||1))
  if(measure)return width
  g.save();g.translate(x,y);g.scale(scale,1);let dx=g.textAlign==='center'?-width/2:0;g.textAlign='left';g.fillStyle=color
- for(const part of parts){g.font=part.font;g.lineJoin="round";g.lineWidth=size*.095;g.strokeStyle="#141126";g.strokeText(part.value,dx,0);g.fillText(part.value,dx,0);dx+=part.w}
+ for(const part of parts){g.font=part.font;g.lineJoin="round";g.lineWidth=size*.12;g.strokeStyle="#141126";g.strokeText(part.value,dx,0);g.fillText(part.value,dx,0);dx+=part.w}
  g.restore();return width*scale
 }
 }
 
 // Measure with the actual Sinhala converter and browser fonts. Never squeeze glyphs.
+
+// Measure once per project. Never scale individual cues or break Sinhala clusters.
+window.shortCaptions=function(g,rows,accent=false,fit=(a,b,p)=>a+(b-a)*p,anchors=[]){
+ const widths=new Map(),times=new Map(anchors.map(([i,a,b])=>[i,[a,b]]))
+ function width(x){
+  if(!widths.has(x))widths.set(x,drawLabel(g,x,0,0,88,'white',Infinity,accent,true))
+  return widths.get(x)
+ }
+ g.save()
+ const out=[]
+ let index=0,widest=1
+ for(const [a,b,text,highlight] of rows){
+  const words=text.trim().split(/\s+/u),groups=[]
+  for(const word of words){
+   const prev=groups.at(-1),start=times.get(index)?.[0],end=times.get(index-1)?.[1]
+   if(prev&&!/[.!?,…\s]/u.test(prev)&&!(start-end>.18)&&width(prev+' '+word)<=870)groups[groups.length-1]+=' '+word
+   else groups.push(word)
+   widest=Math.max(widest,width(word))
+   if(/[\p{L}\p{N}]/u.test(word))index++
+  }
+  const weights=groups.map(x=>Array.from(x).length+2),total=weights.reduce((x,y)=>x+y,0)
+  let pos=0,from=a
+  groups.forEach((x,j)=>{
+   pos+=weights[j]
+   const last=j===groups.length-1,to=last?b:fit(a,b,pos/total)
+   out.push([from,to,x,last&&(highlight??true)])
+   from=to
+  })
+ }
+ g.restore()
+ return {rows:out,size:Math.min(88,Math.floor(88*865/widest))}
+}
+window.paintCaption=function(g,c,size,accent=false){
+ g.save();g.textAlign='center';g.textBaseline='alphabetic'
+ g.shadowColor='#130725bd';g.shadowBlur=9;g.shadowOffsetY=5
+ const color=c[3]?'#ffdb48':/[?？]/u.test(c[2])?'#78f3fc':'#fffdf3'
+ drawLabel(g,c[2],540,1390,size,color,Infinity,accent)
+ g.restore()
+}
+
 window.cardText=function(g,text,x,y,width,height,size,color){
  const words=String(text).trim().split(/\s+/u)
  g.save()
