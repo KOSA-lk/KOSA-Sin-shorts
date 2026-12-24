@@ -1,8 +1,22 @@
+<a href="https://kosa.lk/learn"><img src="kosa-academy.jpg" width="100%" alt="KOSA Academy — Create and edit with AI. Explore video courses in Sinhala"></a>
+
+**[KOSA Academy පාඨමාලා බලන්න ↗](https://kosa.lk/learn)** · AI Agents සමඟ වීඩියෝ හදන හැටිත් Premiere Pro සහ After Effects වලින් edit කරන හැටිත් සිංහලෙන් ඉගෙනගන්න.
+
 # KOSA Sin Shorts
 
 [**Open Cartoon Studio**](https://kosa-lk.github.io/KOSA-Sin-shorts/) · [Download offline editor](https://github.com/KOSA-lk/KOSA-Sin-shorts/raw/refs/heads/main/index.html) · [Chat instructions](CHAT.md) · [Agent skill](SKILL.md)
 
 සිංහල පිටපතක් සහ හඬ පටයක් ඇසුරෙන් 9:16 cartoon video එකක් සහ Unicode SRT ගොනුවක් සාදන්න. සාමාන්‍ය browser එකක Studio විවෘත කිරීමට වෙනත් software එකක් අවශ්‍ය නැහැ.
+
+## සිංහල cartoons තුනක් බලමු
+
+<table><tr>
+<td width="33%" align="center" valign="top"><a href="https://kosa-lk.github.io/KOSA-Sin-shorts/watch.html#lamp"><img src="lamp.jpg" alt="පුදුම පහන" width="100%"><br><b>▶ පුදුම පහන</b></a><br>1:22</td>
+<td width="33%" align="center" valign="top"><a href="https://kosa-lk.github.io/KOSA-Sin-shorts/watch.html#santa-lanka"><img src="santa-lanka.jpg" alt="නත්තල් සීයා ලංකාවට ආවොත්" width="100%"><br><b>▶ නත්තල් සීයා ලංකාවට ආවොත්</b></a><br>1:11</td>
+<td width="33%" align="center" valign="top"><a href="https://kosa-lk.github.io/KOSA-Sin-shorts/watch.html#santa-order"><img src="santa-order.jpg" alt="Santa.lk" width="100%"><br><b>▶ Santa.lk</b></a><br>1:07</td>
+</tr></table>
+
+[Watch all three shorts](https://kosa-lk.github.io/KOSA-Sin-shorts/watch.html) · [KOSA Studio](https://kosa.lk/) · [Learn video editing in Sinhala](https://kosa.lk/learn)
 
 ## Studio 6 · KOSA stick characters
 
